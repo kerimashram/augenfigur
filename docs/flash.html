@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augen-Figur – Programm aufspielen</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--panel2:#1c232c;--line:#2d3743;--fg:#e6edf3;
+        --muted:#9aa7b4;--accent:#4fc3f7;--warn:#f0883e;--ok:#3fb950}
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+  h1{font-size:1.8rem;line-height:1.2;margin:.2rem 0 .6rem}
+  p.lead{color:var(--muted);margin:.2rem 0 1.4rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:1.2rem 1.3rem;margin:0 0 1.1rem}
+  h2{font-size:1.2rem;margin:0 0 .6rem;color:var(--accent)}
+  ol{padding-left:1.2rem;margin:.4rem 0}
+  li{margin:.4rem 0}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--panel2);
+       border:1px solid var(--line);border-radius:6px;padding:.1rem .35rem}
+  a{color:var(--accent)}
+  esp-web-install-button{display:block;margin:1rem 0}
+  esp-web-install-button::part(button){
+    font-family:inherit;font-size:1.05rem;font-weight:700;padding:.8rem 1.2rem;
+    border-radius:12px;border:0;background:var(--ok);color:#04130a;cursor:pointer;width:100%}
+  .note{border-left:4px solid var(--warn);background:var(--panel2);border-radius:0 10px 10px 0;
+        padding:.8rem .9rem;font-size:.97rem;margin:.9rem 0}
+  .hidden{display:none}
+  small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Programm aufspielen</h1>
+  <p class="lead">Ohne Arduino IDE – direkt aus dem Browser auf den ESP32-C3 Super Mini.</p>
+
+  <div class="card">
+    <h2>So geht es</h2>
+    <ol>
+      <li>ESP32-C3 Super Mini mit einem <b>USB-C-Datenkabel</b> an den Computer stecken
+          (Chrome oder Edge am Laptop/Desktop, nicht am Handy).</li>
+      <li>Unten auf <b>„Installieren“</b> klicken und im Auswahlfenster den USB-Anschluss
+          mit <code>USB-Serial/JTAG</code> (oder <code>usbmodem</code>) wählen.</li>
+      <li>Warten, bis „Installation abgeschlossen“ steht. Das Display wird mit dem neuen
+          Programm beschrieben.</li>
+    </ol>
+    <esp-web-install-button manifest="manifest.json">
+      <span slot="unsupported">
+        <div class="note">Dieser Browser kann nicht flashen. Bitte Chrome oder Edge am
+          Computer benutzen – oder die Anleitung mit der Arduino IDE öffnen.</div>
+      </span>
+      <span slot="not-allowed">
+        <div class="note">Flashen geht nur über <code>https://</code> oder
+          <code>localhost</code>. Diese Seite also über die Online-Adresse öffnen.</div>
+      </span>
+    </esp-web-install-button>
+    <small>Version 1.0.0 · Display: 0,71″ rund (GC9D01, 160×160) · Board: ESP32-C3</small>
+  </div>
+
+  <div class="card">
+    <h2>Wenn der Anschluss nicht angezeigt wird</h2>
+    <ol>
+      <li>BOOT-Taste auf dem Board gedrückt halten, USB-C anstecken, kurz warten, BOOT loslassen.</li>
+      <li>Noch einmal auf „Installieren“ klicken.</li>
+      <li>Anderes USB-C-Kabel versuchen (es gibt Ladekabel ohne Datenleitung).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Was das Programm macht</h2>
+    <p>Sieben Stimmungen, Blinzeln, Blickbewegung. BOOT-Taste kurz = nächste Stimmung,
+       lang (über 1 Sekunde) = Zufalls-Stimmungen. Einstellungen ändern:
+       <a href="index.html">Anleitung → Augen ändern</a>.</p>
+  </div>
+
+  <p><a href="index.html">← zurück zur Anleitung</a></p>
+</div>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</body>
+</html>

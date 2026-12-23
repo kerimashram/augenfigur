@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augen-Figur – Bauanleitung</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --line:#2d3743;
+    --fg:#e6edf3; --muted:#9aa7b4; --accent:#4fc3f7; --accent2:#ffd166;
+    --ok:#3fb950; --warn:#f0883e; --err:#f85149;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:1.2rem 1.1rem 4rem}
+  header.top{padding:1.6rem 0 .6rem}
+  header.top h1{font-size:2.1rem;line-height:1.15;margin:0 0 .4rem}
+  header.top p{margin:.2rem 0;color:var(--muted);font-size:1.05rem}
+  nav.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.6rem}
+  nav.toc a{
+    text-decoration:none;color:var(--fg);background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;
+    font-size:.95rem;transition:background .15s,border-color .15s
+  }
+  nav.toc a:hover{background:var(--panel2);border-color:var(--accent)}
+  section.card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:1.3rem 1.35rem;margin:0 0 1.2rem
+  }
+  section.card > h2{
+    font-size:1.4rem;margin:0 0 .7rem;display:flex;align-items:center;gap:.6rem
+  }
+  section.card > h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:2rem;height:2rem;border-radius:10px;background:var(--panel2);
+    border:1px solid var(--line);font-size:1rem;color:var(--accent);
+    font-family:var(--mono)
+  }
+  h3{font-size:1.1rem;margin:1.3rem 0 .5rem;color:var(--accent)}
+  p{margin:.5rem 0}
+  ul,ol{margin:.4rem 0 .4rem 0;padding-left:1.3rem}
+  li{margin:.35rem 0}
+  a{color:var(--accent)}
+  code,kbd{font-family:var(--mono);font-size:.92em;background:var(--panel2);
+    border:1px solid var(--line);border-radius:6px;padding:.1rem .35rem}
+  pre{font-family:var(--mono);font-size:.86rem;background:#0b0f14;
+    border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;
+    overflow-x:auto;line-height:1.45}
+  table{border-collapse:collapse;width:100%;margin:.7rem 0;font-size:.98rem}
+  th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+  th{background:var(--panel2);font-weight:600}
+  td.pin{font-family:var(--mono);white-space:nowrap}
+  .note,.warn,.good{
+    border-left:4px solid var(--accent);background:var(--panel2);
+    border-radius:0 10px 10px 0;padding:.75rem .9rem;margin:.9rem 0;font-size:.98rem
+  }
+  .warn{border-left-color:var(--warn)}
+  .good{border-left-color:var(--ok)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+  .tile b{display:block;margin-bottom:.2rem}
+  .tile small{color:var(--muted)}
+  figure{margin:1rem 0;text-align:center}
+  figure img{max-width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+  figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+  .moods{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.8rem 0}
+  .moods div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:.5rem;text-align:center;font-size:.9rem}
+  .moods b{display:block;font-family:var(--mono);color:var(--accent2)}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    padding:.7rem .9rem;margin:.6rem 0}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:.5rem}
+  svg.wiring{width:100%;height:auto;background:#0b0f14;border:1px solid var(--line);
+    border-radius:12px;margin:.6rem 0}
+  .qrbox{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+  .qrbox img{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px}
+  .tag{display:inline-block;font-size:.8rem;font-family:var(--mono);color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem;margin-right:.35rem}
+  footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:2rem}
+  @media (max-width:640px){
+    html{font-size:17px}
+    .grid2,.grid3,.moods{grid-template-columns:1fr 1fr}
+    header.top h1{font-size:1.7rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Augen-Figur</h1>
+  <p>Ein 3D-gedrucktes Wesen mit lebendigen Augen: <b>ESP32-C3 Super Mini</b> + rundes <b>0,71″-TFT (GC9D01, 160×160)</b>.</p>
+  <p><span class="tag">Bauzeit ~1 h</span><span class="tag">Löten: 8 Punkte</span><span class="tag">Programm: 3 Dateien</span></p>
+</header>
+
+<nav class="toc">
+  <a href="#teile">1 Teile</a>
+  <a href="#kabel">2 Verdrahtung</a>
+  <a href="#software">3 Programm aufspielen</a>
+  <a href="#bedienung">4 Bedienung</a>
+  <a href="#augen">5 Augen ändern</a>
+  <a href="#figur">6 Figur drucken</a>
+  <a href="#projekte">7 Andere Projekte</a>
+  <a href="#fehler">8 Fehlersuche</a>
+</nav>
+
+<section class="card" id="teile">
+  <h2><span class="num">1</span> Was du brauchst</h2>
+  <table>
+    <tr><th>Teil</th><th>Hinweis</th></tr>
+    <tr><td>ESP32-C3 Super Mini</td><td>USB-C, 22,5 × 18 mm, onboard LED an GPIO8, BOOT-Taste an GPIO9</td></tr>
+    <tr><td>0,71″ TFT rund, 160×160, GC9D01</td><td>8 Pins (meist Stecker SH1.0, Kabel liegt bei): VCC, GND, DIN, CLK, CS, DC, RST, BL.<br>Maße: Gehäuse Ø 21,1 mm, 27,2 mm hoch, sichtbares Bild Ø 20 mm</td></tr>
+    <tr><td>Steckerkabel (8 Pin) oder 8 Drähte</td><td>für den Einbau später dünne Silikonlitze 28–30 AWG</td></tr>
+    <tr><td>USB-C Kabel mit Datenleitung</td><td>viele Kabel sind nur Ladekabel!</td></tr>
+    <tr><td>Lötkolben, Lötzinn</td><td>nur für die Verbindung zum ESP32 nötig – erst mit Jumpern testen</td></tr>
+    <tr><td>Computer mit Arduino IDE</td><td>Windows, macOS oder Linux</td></tr>
+    <tr><td>3D-Drucker + Filament</td><td>PLA reicht</td></tr>
+  </table>
+  <div class="warn"><b>Nicht im Lieferumfang:</b> Ein zweites Display lohnt sich als Ersatz (kostet 5–8 €).
+    Und: der ESP32-C3 Super Mini hat <b>keinen</b> Batterie-Anschluss – Strom kommt aus USB-C
+    (Powerbank mit 1 A reicht für viele Stunden).</div>
+</section>
+
+<section class="card" id="kabel">
+  <h2><span class="num">2</span> Verdrahtung</h2>
+  <p>Die Pin-Namen stehen auf der Rückseite des Display-Moduls. Reihenfolge kann je nach Hersteller
+     anders sein – <b>immer die Beschriftung lesen</b>, nicht die Position.</p>
+  <table>
+    <tr><th>Display</th><th>ESP32-C3 Super Mini</th><th>worum geht es</th></tr>
+    <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom (3,3 V)</td></tr>
+    <tr><td class="pin">GND</td><td class="pin">GND</td><td>Masse</td></tr>
+    <tr><td class="pin">CLK (SCL)</td><td class="pin">GPIO 6</td><td>SPI-Takt</td></tr>
+    <tr><td class="pin">DIN (SDA)</td><td class="pin">GPIO 7</td><td>SPI-Daten (MOSI)</td></tr>
+    <tr><td class="pin">DC</td><td class="pin">GPIO 4</td><td>Befehl / Daten umschalten</td></tr>
+    <tr><td class="pin">CS</td><td class="pin">GPIO 10</td><td>Display auswählen</td></tr>
+    <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Reset</td></tr>
+    <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Beleuchtung (nur wenn vorhanden)</td></tr>
+  </table>
+
+  <svg class="wiring" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace" font-size="16">
+    <!-- linke Seite: Display -->
+    <rect x="30" y="24" width="250" height="512" rx="18" fill="#111823" stroke="#2d3743"/>
+    <text x="155" y="52" fill="#9aa7b4" font-size="15" text-anchor="middle">0,71&#8243; TFT (GC9D01)</text>
+    <circle cx="155" cy="128" r="62" fill="#05080c" stroke="#4fc3f7" stroke-width="3"/>
+    <circle cx="132" cy="120" r="14" fill="#e6edf3"/><circle cx="178" cy="120" r="14" fill="#e6edf3"/>
+    <circle cx="137" cy="125" r="4.5" fill="#0d1117"/><circle cx="183" cy="125" r="4.5" fill="#0d1117"/>
+    <!-- rechte Seite: Board -->
+    <rect x="620" y="24" width="250" height="512" rx="18" fill="#111823" stroke="#2d3743"/>
+    <text x="745" y="52" fill="#9aa7b4" font-size="15" text-anchor="middle">ESP32-C3 Super Mini</text>
+    <rect x="695" y="76" width="100" height="36" rx="8" fill="#1c232c" stroke="#2d3743"/>
+    <text x="745" y="100" fill="#9aa7b4" font-size="14" text-anchor="middle">USB-C</text>
+
+    <!-- Drähte (gleiche Farbe = gleiches Kabel) -->
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+      <path d="M290 224 H610" stroke="#f85149"/>
+      <path d="M290 260 H610" stroke="#8b949e"/>
+      <path d="M290 296 H610" stroke="#e3b341"/>
+      <path d="M290 332 H610" stroke="#4fc3f7"/>
+      <path d="M290 368 H610" stroke="#7ee787"/>
+      <path d="M290 404 H610" stroke="#c792ea"/>
+      <path d="M290 440 H610" stroke="#f0883e"/>
+      <path d="M290 476 H610" stroke="#9be2a4"/>
+    </g>
+    <!-- Beschriftung links -->
+    <g fill="#e6edf3" text-anchor="end">
+      <text x="258" y="230">VCC</text>
+      <text x="258" y="266">GND</text>
+      <text x="258" y="302">CLK</text>
+      <text x="258" y="338">DIN</text>
+      <text x="258" y="374">DC</text>
+      <text x="258" y="410">CS</text>
+      <text x="258" y="446">RST</text>
+      <text x="258" y="482">BL</text>
+    </g>
+    <!-- Beschriftung rechts -->
+    <g fill="#e6edf3">
+      <text x="642" y="230">3V3</text>
+      <text x="642" y="266">GND</text>
+      <text x="642" y="302">GPIO 6</text>
+      <text x="642" y="338">GPIO 7</text>
+      <text x="642" y="374">GPIO 4</text>
+      <text x="642" y="410">GPIO 10</text>
+      <text x="642" y="446">GPIO 3</text>
+      <text x="642" y="482">GPIO 5</text>
+    </g>
+    <text x="450" y="196" fill="#9aa7b4" font-size="15" text-anchor="middle">gleiche Farbe = gleiches Kabel</text>
+    <text x="450" y="516" fill="#9aa7b4" font-size="14" text-anchor="middle">BL/BLK gibt es nicht auf jedem Modul</text>
+  </svg>
+
+  <div class="warn"><b>Immer 3,3 V, nie 5 V an VCC</b> – die Logik des GC9A01 ist nicht 5-V-fest.
+     Auf einigen Modulen sitzt ein Spannungswandler, dann gehen auch 5 V – aber 3V3 funktioniert immer.</div>
+
+  <h3>Erster Test ohne Löten</h3>
+  <p>Beim 0,71″-Modul steckt das mitgelieferte 8-Pin-Kabel (SH1.0) direkt in der Buchse;
+     die andere Seite mit Jumper-Buchsen an die ESP32-Pins stecken. USB-C an den Rechner –
+     läuft das Display, dann erst fest verlöten und in die Figur einbauen.</p>
+</section>
+
+<section class="card" id="software">
+  <h2><span class="num">3</span> Programm aufspielen</h2>
+  <ol>
+    <li><b>Arduino IDE 2</b> installieren: <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a></li>
+    <li>Einmalig das ESP32-Board-Paket einrichten:<br>
+      <span class="tag">Datei → Voreinstellungen</span> bei „Zusätzliche Boardverwalter-URLs“ eintragen:
+      <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre>
+      dann <span class="tag">Werkzeuge → Board → Boardverwalter</span> → nach <code>esp32</code> suchen →
+      <b>esp32 von Espressif Systems</b> installieren (ca. 400 MB, dauert ein paar Minuten).
+    </li>
+    <li>Den Ordner <code>augenfigur</code> (mit <code>augenfigur.ino</code>, <code>augen.h</code>,
+        <code>displays.h</code>) herunterladen und <code>augenfigur.ino</code> in der Arduino IDE öffnen.
+        Die drei Dateien müssen im selben Ordner liegen.</li>
+    <li><b>Board wählen:</b> <span class="tag">Werkzeuge → Board → esp32 → ESP32C3 Dev Module</span><br>
+        <b>Wichtig:</b> <span class="tag">Werkzeuge → USB CDC On Boot → Enabled</span> (sonst ist der
+        serielle Monitor leer).</li>
+    <li>USB-C anstecken, <span class="tag">Werkzeuge → Port</span> wählen
+        (heißt <code>/dev/cu.usbmodem…</code> bzw. <code>COM…</code>).</li>
+    <li>Auf <b>Hochladen</b> (Pfeil-Links-Button) klicken. Nach ~30 s stehen die Augen auf dem Display.</li>
+  </ol>
+
+  <div class="good"><b>Schneller Weg ohne Arduino IDE:</b> <a href="flash.html">Programm im Browser
+    aufspielen</a> (Chrome/Edge am Computer, USB-C anschließen, „Installieren“ drücken).</div>
+
+  <details>
+    <summary>Kein Port zu sehen / Hochladen klappt nicht?</summary>
+    <ul>
+      <li>Anderes USB-C-Kabel testen (Datenkabel, nicht Ladekabel).</li>
+      <li>BOOT-Taste gedrückt halten, USB-C anstecken, kurz warten, BOOT loslassen → Board ist im
+          Download-Modus. Danach noch einmal „Hochladen“ drücken.</li>
+      <li>Auf dem Board sitzt eine blaue LED an GPIO8 – sie blinkt beim Start kurz. Kein Blinken = kein Strom.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Was ist in den drei Dateien?</summary>
+    <ul>
+      <li><code>augenfigur.ino</code> – Hauptprogramm: SPI, Display starten, Tasten und serieller Monitor.</li>
+      <li><code>augen.h</code> – die Augen selbst: Stimmungen, Blinzeln, Blickbewegung (reine Rechenlogik).</li>
+      <li><code>displays.h</code> – die Init-Befehlsfolgen für GC9A01 (rund) und GC9D01 (Streifen).</li>
+    </ul>
+    <p>Es wird <b>keine zusätzliche Bibliothek</b> gebraucht – nur das ESP32-Board-Paket.
+       Damit funktioniert der Sketch auch dann noch, wenn sich Bibliotheks-Versionen ändern.</p>
+    <p>Quellcode einzeln: <a href="arduino/augenfigur.ino">augenfigur.ino</a> ·
+       <a href="arduino/augen.h">augen.h</a> ·
+       <a href="arduino/displays.h">displays.h</a></p>
+  </details>
+</section>
+
+<section class="card" id="bedienung">
+  <h2><span class="num">4</span> Bedienung</h2>
+  <table>
+    <tr><th>Was</th><th>Wirkung</th></tr>
+    <tr><td>BOOT-Taste kurz drücken</td><td>nächste Stimmung (7 Stück)</td></tr>
+    <tr><td>BOOT-Taste länger als 1,2 s</td><td>Zufalls-Stimmungen alle 20 s an/aus</td></tr>
+    <tr><td>Serieller Monitor (115200 Baud)</td><td><code>1</code>…<code>7</code> Stimmung, <code>a</code> Zufall,
+        <code>b</code> blinzeln, <code>p</code> anstupsen, <code>h</code> Hilfe</td></tr>
+  </table>
+  <figure>
+    <img alt="Die sieben Stimmungen auf dem runden Display" src="{{IMG_MOODS}}">
+    <figcaption>Die 7 Stimmungen auf 160×160 Pixeln: neutral, fröhlich, wütend, traurig,
+      überrascht, müde, zwinkern (das achte Feld zeigt ein halb geschlossenes Lid – so sieht
+      Blinzeln aus).</figcaption>
+  </figure>
+  <div class="moods">
+    <div><b>neutral</b>schaut umher</div>
+    <div><b>fröhlich</b>Augen schmal</div>
+    <div><b>wütend</b>Innenkanten tief</div>
+    <div><b>traurig</b>Blick nach unten</div>
+  </div>
+</section>
+
+<section class="card" id="augen">
+  <h2><span class="num">5</span> Augen ändern</h2>
+  <p>Welches Display angeschlossen ist, steht ganz oben in <code>augenfigur.ino</code> – eine Zeile
+     einkommentieren, der Rest passt sich an (die Augengröße rechnet sich aus der Auflösung):</p>
+  <pre>#define DISPLAY_GC9D01_071          // 0,71" rund, 160x160  (GC9D01)  &lt;- dein Display
+//#define DISPLAY_GC9A01_240        // 1,28" rund, 240x240  (GC9A01)
+//#define DISPLAY_GC9D01_STRIP      // 0,99" Streifen, 40x160</pre>
+  <p>Alles Weitere steht darunter:</p>
+  <pre>static const uint16_t COL_BG  = 0x0000;   // Hintergrund: schwarz
+static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
+//   Eisblau 0x9FFF   Gelb 0xFFE0   Grün 0x07E0   Rot 0xF800   Lila 0xA81F
+#define BRIGHTNESS 200                    // 0..255
+#define FRAME_MS   33                     // 33 ms = 30 Bilder/s</pre>
+
+  <p>Die Stimmungen sind eine Tabelle in <code>augen.h</code>. Jede Zeile beschreibt zwei Augen:</p>
+  <pre>// wf/hf/pf = Breite/Höhe/Pupille in Prozent, tilt = Neigung in Grad
+// lidTop/lidBot = wie viel Prozent des Auges zugeklappt sind
+{ ES(100,100,100,   0, 0, 0), ES(100,100,100,   0, 0, 0),   0,   0, "neutral" },
+{ ES(104, 78, 84,   0, 0, 32), ES(104, 78, 84,   0, 0, 32),  0, -10, "froehlich" },</pre>
+  <ul>
+    <li>Neue Stimmung? Zeile kopieren, Werte ändern, Namen anpassen. Das Programm erkennt die
+        Zeilenzahl automatisch.</li>
+    <li><code>tilt</code> positiv = Auge kippt im Uhrzeigersinn. Wütend = linkes Auge +11, rechtes −11.</li>
+    <li><code>lookX/lookY</code> (−100…100) = wohin die Augen in dieser Stimmung schauen.</li>
+    <li>Blinzeln und Blickbewegung kommen automatisch dazu (in <code>Face::update()</code>).</li>
+  </ul>
+  <div class="good"><b>Ohne Hardware ausprobieren:</b> Im Ordner <code>preview/</code> liegt
+    <code>preview.cpp</code>. Ein Befehl am Mac/Linux erzeugt ein Bild aller Stimmungen:
+    <pre>cd preview &amp;&amp; clang++ -O2 -o preview preview.cpp &amp;&amp; ./preview</pre>
+    Danach <code>/tmp/augen_240.ppm</code> ansehen. So kann man Farben und Formen testen, ohne zu flashen.</div>
+</section>
+
+<section class="card" id="figur">
+  <h2><span class="num">6</span> Figur drucken</h2>
+  <h3>Variante A: fertiges Modell (schnellster Weg)</h3>
+  <table>
+    <tr><th>Modell</th><th>Was es ist</th></tr>
+    <tr><td><a href="https://www.printables.com/model/858279-128-round-display-case-gc9a01">Printables 858279 – 1.28 round display case (GC9A01)</a></td>
+        <td>Gehäuse für genau dieses Display, ohne Stützen druckbar. Gute Basis zum Weiterbauen.</td></tr>
+    <tr><td><a href="https://printpal.io/tools/desk-pal-maker">PrintPal Desk Pal Maker</a></td>
+        <td>Browser-Werkzeug: Katzen-/Bären-/Roboter-Kopf generieren, Display-Ausschnitt wird automatisch
+            geschnitten. Achtung: gebaut für den 38,5-mm-ESP32-S3-Puck – Maße vor dem Drucken prüfen.</td></tr>
+    <tr><td><a href="https://www.printables.com/model/1317774-emotto-diy-_gc9a01_nano_shield">EMOtto DIY (GC9A01)</a>,
+            <a href="https://www.printables.com/model/1634084-dog-like-otto-robot-i-pid-control-and-face-express">Otto-Hund mit GC9A01</a></td>
+        <td>komplette kleine Roboter mit rundem Gesicht – mehr Teile, mehr Arbeit, mehr Bewegung.</td></tr>
+    <tr><td><a href="https://www.nexprint.com/en/models/C7878006">ESP32-C3 Mini Emotion Robot</a></td>
+        <td>Gehäuse speziell für ESP32-C3 + rundes Display.</td></tr>
+  </table>
+
+  <h3>Variante B: eigener Kopf (Tinkercad, kostenlos im Browser)</h3>
+  <p>Gemessen für dein 0,71″-Modul: <b>Ø 21,1 mm</b>, <b>27,2 mm hoch</b> (mit Steckerleiste),
+     sichtbares Bild <b>Ø 20 mm</b>.</p>
+  <ol>
+    <li><b>Messen</b> (Schieblehre): Dicke des Moduls und wo die Buchse sitzt – das fehlt noch.</li>
+    <li>In Tinkercad einen <b>Zylinder</b> als Kopf bauen (z. B. Ø 60 mm, 45 mm tief).</li>
+    <li>Vorne ein <b>Loch</b> für das Bild ausschneiden (Durchmesser = sichtbares Bild + 0,4 mm).</li>
+    <li>Dahinter eine <b>Tasche</b> für das Display (Durchmesser Platine + 0,5 mm, Tiefe = Moduldicke + 0,5 mm).</li>
+    <li>Einen <b>Kanal</b> für das USB-C-Kabel nach hinten vorsehen, und Platz für den ESP32
+        (18 × 22,5 mm) hinter dem Display.</li>
+    <li>Deckel/Rückseite als zweites Teil – mit 0,2 mm Spalt, damit es zusammenpasst.</li>
+  </ol>
+  <div class="note"><b>Drucktipps:</b> 0,2 mm Schichthöhe, 2 Wände, 15 % Füllung, kein Support nötig,
+    wenn die Öffnung nach oben zeigt. Beim ersten Druck das Display nur einlegen (nicht kleben) und
+    prüfen, ob es passt.</div>
+  <p>Für dein 0,71″-Modul ist das Gehäuse schon gerechnet:
+    <a href="figur/bezel_body.stl">bezel_body.stl</a> (Kopf) und
+    <a href="figur/bezel_lid.stl">bezel_lid.stl</a> (Deckel) – direkt in den Slicer laden.
+    Ändern lässt sich alles in <code>figur/bezel.scad</code> (OpenSCAD, Maße oben).</p>
+</section>
+
+<section class="card" id="projekte">
+  <h2><span class="num">7</span> Andere Projekte &amp; Werkzeuge</h2>
+  <table>
+    <tr><th>Projekt / Werkzeug</th><th>Wofür</th></tr>
+    <tr><td><a href="https://mochi.kitiot.com/">Mochi Face Designer (kitiot)</a></td>
+        <td>Augen im Browser designen (Charaktere, 19 Gefühle, Zeitleiste), Display + Board wählen
+            (auch ESP32-C3 SuperMini + GC9A01) → fertiger Arduino-Sketch. Perfekt zum Weiterbasteln.</td></tr>
+    <tr><td><a href="https://github.com/FluxGarage/RoboEyes">FluxGarage RoboEyes</a></td>
+        <td>bekannte Bibliothek für animierte Augen (Adafruit-GFX-basiert, OLED &amp; TFT).</td></tr>
+    <tr><td><a href="https://github.com/Hiheys/GC9A01-TFT-1.28-Round-display-ESP32C3">GC9A01 + ESP32-C3 Super Mini – Animated Face</a></td>
+        <td>sehr ähnliches Projekt (LovyanGFX), andere Verdrahtung, guter Vergleich.</td></tr>
+    <tr><td><a href="https://github.com/InoVitek/desk-eyes">Desk Eyes</a></td>
+        <td>fertiges Desk-Toy mit 3D-Gehäuse und „Ein-Klick-Flashen“ (ESP32-C6-Variante).</td></tr>
+    <tr><td><a href="https://mokxi.com/projects/desk-robot">Mokxi Desk Buddy (ESP32-C3 + GC9A01)</a></td>
+        <td>Projekt mit Simulator im Browser: Schaltkreis und Code live ausprobieren, bevor man lötet.</td></tr>
+    <tr><td><a href="https://github.com/javl/image2cpp">image2cpp</a></td>
+        <td>Bilder in C-Arrays umwandeln (eigene Logos/Gesichter als Bitmap).</td></tr>
+    <tr><td><a href="https://github.com/Xinyuan-LilyGO/T-0.99TFT">LilyGO T-0.99TFT</a>,
+            <a href="https://github.com/gavinlyonsrepo/GC9D01_LTSM">GC9D01_LTSM</a></td>
+        <td>Treiber-Infos für den 0,99″-Streifen (GC9D01).</td></tr>
+    <tr><td><a href="https://www.fambach.net/en/rundes-tft-gc9a01-esp8266-esp32-c3">fambach.net – GC9A01 an ESP32-C3</a></td>
+        <td>Maße, Pinout und Beispiele des runden Moduls.</td></tr>
+  </table>
+</section>
+
+<section class="card" id="fehler">
+  <h2><span class="num">8</span> Fehlersuche</h2>
+  <table>
+    <tr><th>Bild</th><th>Ursache / Lösung</th></tr>
+    <tr><td>Display bleibt schwarz</td>
+        <td>3,3 V an VCC? GND verbunden? CS, DC, RES richtig? Ist im Sketch das richtige Display
+            gewählt (GC9A01 vs. GC9D01)? Kabel auf kalte Lötstellen prüfen.</td></tr>
+    <tr><td>Bild verschoben, Streifen, Schnee</td>
+        <td>Falsches Display-Profil oder Leitung zu lang. In <code>augenfigur.ino</code>
+            <code>40000000</code> auf <code>20000000</code> halbieren.</td></tr>
+    <tr><td>Farben verkehrt (schwarz/weiß vertauscht)</td>
+        <td>In <code>displays.h</code> den Befehl <code>0x21</code> (am Ende der Tabelle) auf
+            <code>0x20</code> ändern.</td></tr>
+    <tr><td>Board wird nicht gefunden</td>
+        <td>Datenkabel, BOOT-Taste beim Einstecken halten, USB-CDC On Boot = Enabled.</td></tr>
+    <tr><td>Bild steht auf dem Kopf oder gespiegelt</td>
+        <td>In <code>displays.h</code> am Tabellenende den Wert hinter <code>0x36, 0x01,</code>
+            ändern: <code>0x00</code>, <code>0x60</code> (links/rechts), <code>0xC0</code> (180°),
+            <code>0xA0</code> (oben/unten).</td></tr>
+    <tr><td>Augen flackern oder ruckeln</td><td><code>FRAME_MS</code> erhöhen (z. B. 50).</td></tr>
+    <tr><td>Nur ein Auge / Zyklop</td>
+        <td>Bei 40×160 ist das richtig: der Streifen zeigt ein einzelnes Auge.</td></tr>
+  </table>
+</section>
+
+<section class="card" id="qr">
+  <h2><span class="num">9</span> Diese Seite aufs Handy holen</h2>
+  <div class="qrbox">
+    <img alt="QR-Code zu dieser Anleitung" src="{{QR_IMG}}">
+    <div>
+      <p><b>Scannen → Anleitung auf dem Handy.</b></p>
+      <p><code>{{PAGE_URL}}</code></p>
+      <p><small>Der QR-Code lässt sich neu erzeugen, wenn die Seite woanders liegt:<br>
+        <code>python3 tools/build-page.py &lt;neue-url&gt;</code></small></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Gebaut für Weihnachten · Firmware: augenfigur.ino + augen.h + displays.h ·
+  Init-Folgen aus TFT_eSPI (BSD) und LilyGO T-0.99TFT / GC9D01_LTSM
+</footer>
+</div>
+</body>
+</html>

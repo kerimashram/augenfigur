@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augen-Figur – Bauanleitung</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --line:#2d3743;
+    --fg:#e6edf3; --muted:#9aa7b4; --accent:#4fc3f7; --accent2:#ffd166;
+    --ok:#3fb950; --warn:#f0883e; --err:#f85149;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:1.2rem 1.1rem 4rem}
+  header.top{padding:1.6rem 0 .6rem}
+  header.top h1{font-size:2.1rem;line-height:1.15;margin:0 0 .4rem}
+  header.top p{margin:.2rem 0;color:var(--muted);font-size:1.05rem}
+  nav.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.6rem}
+  nav.toc a{
+    text-decoration:none;color:var(--fg);background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;
+    font-size:.95rem;transition:background .15s,border-color .15s
+  }
+  nav.toc a:hover{background:var(--panel2);border-color:var(--accent)}
+  section.card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:1.3rem 1.35rem;margin:0 0 1.2rem
+  }
+  section.card > h2{
+    font-size:1.4rem;margin:0 0 .7rem;display:flex;align-items:center;gap:.6rem
+  }
+  section.card > h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:2rem;height:2rem;border-radius:10px;background:var(--panel2);
+    border:1px solid var(--line);font-size:1rem;color:var(--accent);
+    font-family:var(--mono)
+  }
+  h3{font-size:1.1rem;margin:1.3rem 0 .5rem;color:var(--accent)}
+  p{margin:.5rem 0}
+  ul,ol{margin:.4rem 0 .4rem 0;padding-left:1.3rem}
+  li{margin:.35rem 0}
+  a{color:var(--accent)}
+  code,kbd{font-family:var(--mono);font-size:.92em;background:var(--panel2);
+    border:1px solid var(--line);border-radius:6px;padding:.1rem .35rem}
+  pre{font-family:var(--mono);font-size:.86rem;background:#0b0f14;
+    border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;
+    overflow-x:auto;line-height:1.45}
+  table{border-collapse:collapse;width:100%;margin:.7rem 0;font-size:.98rem}
+  th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+  th{background:var(--panel2);font-weight:600}
+  td.pin{font-family:var(--mono);white-space:nowrap}
+  .note,.warn,.good{
+    border-left:4px solid var(--accent);background:var(--panel2);
+    border-radius:0 10px 10px 0;padding:.75rem .9rem;margin:.9rem 0;font-size:.98rem
+  }
+  .warn{border-left-color:var(--warn)}
+  .good{border-left-color:var(--ok)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+  .tile b{display:block;margin-bottom:.2rem}
+  .tile small{color:var(--muted)}
+  figure{margin:1rem 0;text-align:center}
+  figure img{max-width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+  figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+  .moods{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.8rem 0}
+  .moods div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:.5rem;text-align:center;font-size:.9rem}
+  .moods b{display:block;font-family:var(--mono);color:var(--accent2)}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    padding:.7rem .9rem;margin:.6rem 0}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:.5rem}
+  svg.wiring{width:100%;height:auto;background:#0b0f14;border:1px solid var(--line);
+    border-radius:12px;margin:.6rem 0}
+  .qrbox{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+  .qrbox img{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px}
+  .tag{display:inline-block;font-size:.8rem;font-family:var(--mono);color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem;margin-right:.35rem}
+  footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:2rem}
+  @media (max-width:640px){
+    html{font-size:17px}
+    .grid2,.grid3,.moods{grid-template-columns:1fr 1fr}
+    header.top h1{font-size:1.7rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Augen-Figur</h1>
+  <p>Ein 3D-gedrucktes Wesen mit lebendigen Augen: <b>ESP32-C3 Super Mini</b> + rundes <b>0,71″-TFT (GC9D01, 160×160)</b>.</p>
+  <p><span class="tag">Bauzeit ~1 h</span><span class="tag">Löten: 8 Punkte</span><span class="tag">Programm: 3 Dateien</span></p>
+</header>
+
+<nav class="toc">
+  <a href="#teile">1 Teile</a>
+  <a href="#kabel">2 Verdrahtung</a>
+  <a href="#software">3 Programm aufspielen</a>
+  <a href="#bedienung">4 Bedienung</a>
+  <a href="#augen">5 Augen ändern</a>
+  <a href="#figur">6 Figur drucken</a>
+  <a href="#projekte">7 Andere Projekte</a>
+  <a href="#fehler">8 Fehlersuche</a>
+</nav>
+
+<section class="card" id="teile">
+  <h2><span class="num">1</span> Was du brauchst</h2>
+  <table>
+    <tr><th>Teil</th><th>Hinweis</th></tr>
+    <tr><td>ESP32-C3 Super Mini</td><td>USB-C, 22,5 × 18 mm, onboard LED an GPIO8, BOOT-Taste an GPIO9</td></tr>
+    <tr><td>0,71″ TFT rund, 160×160, GC9D01</td><td>8 Pins (meist Stecker SH1.0, Kabel liegt bei): VCC, GND, DIN, CLK, CS, DC, RST, BL.<br>Maße: Gehäuse Ø 21,1 mm, 27,2 mm hoch, sichtbares Bild Ø 20 mm</td></tr>
+    <tr><td>Steckerkabel (8 Pin) oder 8 Drähte</td><td>für den Einbau später dünne Silikonlitze 28–30 AWG</td></tr>
+    <tr><td>USB-C Kabel mit Datenleitung</td><td>viele Kabel sind nur Ladekabel!</td></tr>
+    <tr><td>Lötkolben, Lötzinn</td><td>nur für die Verbindung zum ESP32 nötig – erst mit Jumpern testen</td></tr>
+    <tr><td>Computer mit Arduino IDE</td><td>Windows, macOS oder Linux</td></tr>
+    <tr><td>3D-Drucker + Filament</td><td>PLA reicht</td></tr>
+  </table>
+  <div class="warn"><b>Nicht im Lieferumfang:</b> Ein zweites Display lohnt sich als Ersatz (kostet 5–8 €).
+    Und: der ESP32-C3 Super Mini hat <b>keinen</b> Batterie-Anschluss – Strom kommt aus USB-C
+    (Powerbank mit 1 A reicht für viele Stunden).</div>
+</section>
+
+<section class="card" id="kabel">
+  <h2><span class="num">2</span> Verdrahtung</h2>
+  <p>Die Pin-Namen stehen auf der Rückseite des Display-Moduls. Reihenfolge kann je nach Hersteller
+     anders sein – <b>immer die Beschriftung lesen</b>, nicht die Position.</p>
+  <table>
+    <tr><th>Display</th><th>ESP32-C3 Super Mini</th><th>worum geht es</th></tr>
+    <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom (3,3 V)</td></tr>
+    <tr><td class="pin">GND</td><td class="pin">GND</td><td>Masse</td></tr>
+    <tr><td class="pin">CLK (SCL)</td><td class="pin">GPIO 6</td><td>SPI-Takt</td></tr>
+    <tr><td class="pin">DIN (SDA)</td><td class="pin">GPIO 7</td><td>SPI-Daten (MOSI)</td></tr>
+    <tr><td class="pin">DC</td><td class="pin">GPIO 4</td><td>Befehl / Daten umschalten</td></tr>
+    <tr><td class="pin">CS</td><td class="pin">GPIO 10</td><td>Display auswählen</td></tr>
+    <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Reset</td></tr>
+    <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Beleuchtung (nur wenn vorhanden)</td></tr>
+  </table>
+
+  <svg class="wiring" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace" font-size="16">
+    <!-- linke Seite: Display -->
+    <rect x="30" y="24" width="250" height="512" rx="18" fill="#111823" stroke="#2d3743"/>
+    <text x="155" y="52" fill="#9aa7b4" font-size="15" text-anchor="middle">0,71&#8243; TFT (GC9D01)</text>
+    <circle cx="155" cy="128" r="62" fill="#05080c" stroke="#4fc3f7" stroke-width="3"/>
+    <circle cx="132" cy="120" r="14" fill="#e6edf3"/><circle cx="178" cy="120" r="14" fill="#e6edf3"/>
+    <circle cx="137" cy="125" r="4.5" fill="#0d1117"/><circle cx="183" cy="125" r="4.5" fill="#0d1117"/>
+    <!-- rechte Seite: Board -->
+    <rect x="620" y="24" width="250" height="512" rx="18" fill="#111823" stroke="#2d3743"/>
+    <text x="745" y="52" fill="#9aa7b4" font-size="15" text-anchor="middle">ESP32-C3 Super Mini</text>
+    <rect x="695" y="76" width="100" height="36" rx="8" fill="#1c232c" stroke="#2d3743"/>
+    <text x="745" y="100" fill="#9aa7b4" font-size="14" text-anchor="middle">USB-C</text>
+
+    <!-- Drähte (gleiche Farbe = gleiches Kabel) -->
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+      <path d="M290 224 H610" stroke="#f85149"/>
+      <path d="M290 260 H610" stroke="#8b949e"/>
+      <path d="M290 296 H610" stroke="#e3b341"/>
+      <path d="M290 332 H610" stroke="#4fc3f7"/>
+      <path d="M290 368 H610" stroke="#7ee787"/>
+      <path d="M290 404 H610" stroke="#c792ea"/>
+      <path d="M290 440 H610" stroke="#f0883e"/>
+      <path d="M290 476 H610" stroke="#9be2a4"/>
+    </g>
+    <!-- Beschriftung links -->
+    <g fill="#e6edf3" text-anchor="end">
+      <text x="258" y="230">VCC</text>
+      <text x="258" y="266">GND</text>
+      <text x="258" y="302">CLK</text>
+      <text x="258" y="338">DIN</text>
+      <text x="258" y="374">DC</text>
+      <text x="258" y="410">CS</text>
+      <text x="258" y="446">RST</text>
+      <text x="258" y="482">BL</text>
+    </g>
+    <!-- Beschriftung rechts -->
+    <g fill="#e6edf3">
+      <text x="642" y="230">3V3</text>
+      <text x="642" y="266">GND</text>
+      <text x="642" y="302">GPIO 6</text>
+      <text x="642" y="338">GPIO 7</text>
+      <text x="642" y="374">GPIO 4</text>
+      <text x="642" y="410">GPIO 10</text>
+      <text x="642" y="446">GPIO 3</text>
+      <text x="642" y="482">GPIO 5</text>
+    </g>
+    <text x="450" y="196" fill="#9aa7b4" font-size="15" text-anchor="middle">gleiche Farbe = gleiches Kabel</text>
+    <text x="450" y="516" fill="#9aa7b4" font-size="14" text-anchor="middle">BL/BLK gibt es nicht auf jedem Modul</text>
+  </svg>
+
+  <div class="warn"><b>Immer 3,3 V, nie 5 V an VCC</b> – die Logik des GC9A01 ist nicht 5-V-fest.
+     Auf einigen Modulen sitzt ein Spannungswandler, dann gehen auch 5 V – aber 3V3 funktioniert immer.</div>
+
+  <h3>Erster Test ohne Löten</h3>
+  <p>Beim 0,71″-Modul steckt das mitgelieferte 8-Pin-Kabel (SH1.0) direkt in der Buchse;
+     die andere Seite mit Jumper-Buchsen an die ESP32-Pins stecken. USB-C an den Rechner –
+     läuft das Display, dann erst fest verlöten und in die Figur einbauen.</p>
+</section>
+
+<section class="card" id="software">
+  <h2><span class="num">3</span> Programm aufspielen</h2>
+  <ol>
+    <li><b>Arduino IDE 2</b> installieren: <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a></li>
+    <li>Einmalig das ESP32-Board-Paket einrichten:<br>
+      <span class="tag">Datei → Voreinstellungen</span> bei „Zusätzliche Boardverwalter-URLs“ eintragen:
+      <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre>
+      dann <span class="tag">Werkzeuge → Board → Boardverwalter</span> → nach <code>esp32</code> suchen →
+      <b>esp32 von Espressif Systems</b> installieren (ca. 400 MB, dauert ein paar Minuten).
+    </li>
+    <li>Den Ordner <code>augenfigur</code> (mit <code>augenfigur.ino</code>, <code>augen.h</code>,
+        <code>displays.h</code>) herunterladen und <code>augenfigur.ino</code> in der Arduino IDE öffnen.
+        Die drei Dateien müssen im selben Ordner liegen.</li>
+    <li><b>Board wählen:</b> <span class="tag">Werkzeuge → Board → esp32 → ESP32C3 Dev Module</span><br>
+        <b>Wichtig:</b> <span class="tag">Werkzeuge → USB CDC On Boot → Enabled</span> (sonst ist der
+        serielle Monitor leer).</li>
+    <li>USB-C anstecken, <span class="tag">Werkzeuge → Port</span> wählen
+        (heißt <code>/dev/cu.usbmodem…</code> bzw. <code>COM…</code>).</li>
+    <li>Auf <b>Hochladen</b> (Pfeil-Links-Button) klicken. Nach ~30 s stehen die Augen auf dem Display.</li>
+  </ol>
+
+  <div class="good"><b>Schneller Weg ohne Arduino IDE:</b> <a href="flash.html">Programm im Browser
+    aufspielen</a> (Chrome/Edge am Computer, USB-C anschließen, „Installieren“ drücken).</div>
+
+  <details>
+    <summary>Kein Port zu sehen / Hochladen klappt nicht?</summary>
+    <ul>
+      <li>Anderes USB-C-Kabel testen (Datenkabel, nicht Ladekabel).</li>
+      <li>BOOT-Taste gedrückt halten, USB-C anstecken, kurz warten, BOOT loslassen → Board ist im
+          Download-Modus. Danach noch einmal „Hochladen“ drücken.</li>
+      <li>Auf dem Board sitzt eine blaue LED an GPIO8 – sie blinkt beim Start kurz. Kein Blinken = kein Strom.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Was ist in den drei Dateien?</summary>
+    <ul>
+      <li><code>augenfigur.ino</code> – Hauptprogramm: SPI, Display starten, Tasten und serieller Monitor.</li>
+      <li><code>augen.h</code> – die Augen selbst: Stimmungen, Blinzeln, Blickbewegung (reine Rechenlogik).</li>
+      <li><code>displays.h</code> – die Init-Befehlsfolgen für GC9A01 (rund) und GC9D01 (Streifen).</li>
+    </ul>
+    <p>Es wird <b>keine zusätzliche Bibliothek</b> gebraucht – nur das ESP32-Board-Paket.
+       Damit funktioniert der Sketch auch dann noch, wenn sich Bibliotheks-Versionen ändern.</p>
+    <p>Quellcode einzeln: <a href="arduino/augenfigur.ino">augenfigur.ino</a> ·
+       <a href="arduino/augen.h">augen.h</a> ·
+       <a href="arduino/displays.h">displays.h</a></p>
+  </details>
+</section>
+
+<section class="card" id="bedienung">
+  <h2><span class="num">4</span> Bedienung</h2>
+  <table>
+    <tr><th>Was</th><th>Wirkung</th></tr>
+    <tr><td>BOOT-Taste kurz drücken</td><td>nächste Stimmung (7 Stück)</td></tr>
+    <tr><td>BOOT-Taste länger als 1,2 s</td><td>Zufalls-Stimmungen alle 20 s an/aus</td></tr>
+    <tr><td>Serieller Monitor (115200 Baud)</td><td><code>1</code>…<code>7</code> Stimmung, <code>a</code> Zufall,
+        <code>b</code> blinzeln, <code>p</code> anstupsen, <code>h</code> Hilfe</td></tr>
+  </table>
+  <figure>
+    <img alt="Die sieben Stimmungen auf dem runden Display" src="data:image/png;base64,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">
+    <figcaption>Die 7 Stimmungen auf 160×160 Pixeln: neutral, fröhlich, wütend, traurig,
+      überrascht, müde, zwinkern (das achte Feld zeigt ein halb geschlossenes Lid – so sieht
+      Blinzeln aus).</figcaption>
+  </figure>
+  <div class="moods">
+    <div><b>neutral</b>schaut umher</div>
+    <div><b>fröhlich</b>Augen schmal</div>
+    <div><b>wütend</b>Innenkanten tief</div>
+    <div><b>traurig</b>Blick nach unten</div>
+  </div>
+</section>
+
+<section class="card" id="augen">
+  <h2><span class="num">5</span> Augen ändern</h2>
+  <p>Welches Display angeschlossen ist, steht ganz oben in <code>augenfigur.ino</code> – eine Zeile
+     einkommentieren, der Rest passt sich an (die Augengröße rechnet sich aus der Auflösung):</p>
+  <pre>#define DISPLAY_GC9D01_071          // 0,71" rund, 160x160  (GC9D01)  &lt;- dein Display
+//#define DISPLAY_GC9A01_240        // 1,28" rund, 240x240  (GC9A01)
+//#define DISPLAY_GC9D01_STRIP      // 0,99" Streifen, 40x160</pre>
+  <p>Alles Weitere steht darunter:</p>
+  <pre>static const uint16_t COL_BG  = 0x0000;   // Hintergrund: schwarz
+static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
+//   Eisblau 0x9FFF   Gelb 0xFFE0   Grün 0x07E0   Rot 0xF800   Lila 0xA81F
+#define BRIGHTNESS 200                    // 0..255
+#define FRAME_MS   33                     // 33 ms = 30 Bilder/s</pre>
+
+  <p>Die Stimmungen sind eine Tabelle in <code>augen.h</code>. Jede Zeile beschreibt zwei Augen:</p>
+  <pre>// wf/hf/pf = Breite/Höhe/Pupille in Prozent, tilt = Neigung in Grad
+// lidTop/lidBot = wie viel Prozent des Auges zugeklappt sind
+{ ES(100,100,100,   0, 0, 0), ES(100,100,100,   0, 0, 0),   0,   0, "neutral" },
+{ ES(104, 78, 84,   0, 0, 32), ES(104, 78, 84,   0, 0, 32),  0, -10, "froehlich" },</pre>
+  <ul>
+    <li>Neue Stimmung? Zeile kopieren, Werte ändern, Namen anpassen. Das Programm erkennt die
+        Zeilenzahl automatisch.</li>
+    <li><code>tilt</code> positiv = Auge kippt im Uhrzeigersinn. Wütend = linkes Auge +11, rechtes −11.</li>
+    <li><code>lookX/lookY</code> (−100…100) = wohin die Augen in dieser Stimmung schauen.</li>
+    <li>Blinzeln und Blickbewegung kommen automatisch dazu (in <code>Face::update()</code>).</li>
+  </ul>
+  <div class="good"><b>Ohne Hardware ausprobieren:</b> Im Ordner <code>preview/</code> liegt
+    <code>preview.cpp</code>. Ein Befehl am Mac/Linux erzeugt ein Bild aller Stimmungen:
+    <pre>cd preview &amp;&amp; clang++ -O2 -o preview preview.cpp &amp;&amp; ./preview</pre>
+    Danach <code>/tmp/augen_240.ppm</code> ansehen. So kann man Farben und Formen testen, ohne zu flashen.</div>
+</section>
+
+<section class="card" id="figur">
+  <h2><span class="num">6</span> Figur drucken</h2>
+  <h3>Variante A: fertiges Modell (schnellster Weg)</h3>
+  <table>
+    <tr><th>Modell</th><th>Was es ist</th></tr>
+    <tr><td><a href="https://www.printables.com/model/858279-128-round-display-case-gc9a01">Printables 858279 – 1.28 round display case (GC9A01)</a></td>
+        <td>Gehäuse für genau dieses Display, ohne Stützen druckbar. Gute Basis zum Weiterbauen.</td></tr>
+    <tr><td><a href="https://printpal.io/tools/desk-pal-maker">PrintPal Desk Pal Maker</a></td>
+        <td>Browser-Werkzeug: Katzen-/Bären-/Roboter-Kopf generieren, Display-Ausschnitt wird automatisch
+            geschnitten. Achtung: gebaut für den 38,5-mm-ESP32-S3-Puck – Maße vor dem Drucken prüfen.</td></tr>
+    <tr><td><a href="https://www.printables.com/model/1317774-emotto-diy-_gc9a01_nano_shield">EMOtto DIY (GC9A01)</a>,
+            <a href="https://www.printables.com/model/1634084-dog-like-otto-robot-i-pid-control-and-face-express">Otto-Hund mit GC9A01</a></td>
+        <td>komplette kleine Roboter mit rundem Gesicht – mehr Teile, mehr Arbeit, mehr Bewegung.</td></tr>
+    <tr><td><a href="https://www.nexprint.com/en/models/C7878006">ESP32-C3 Mini Emotion Robot</a></td>
+        <td>Gehäuse speziell für ESP32-C3 + rundes Display.</td></tr>
+  </table>
+
+  <h3>Variante B: eigener Kopf (Tinkercad, kostenlos im Browser)</h3>
+  <p>Gemessen für dein 0,71″-Modul: <b>Ø 21,1 mm</b>, <b>27,2 mm hoch</b> (mit Steckerleiste),
+     sichtbares Bild <b>Ø 20 mm</b>.</p>
+  <ol>
+    <li><b>Messen</b> (Schieblehre): Dicke des Moduls und wo die Buchse sitzt – das fehlt noch.</li>
+    <li>In Tinkercad einen <b>Zylinder</b> als Kopf bauen (z. B. Ø 60 mm, 45 mm tief).</li>
+    <li>Vorne ein <b>Loch</b> für das Bild ausschneiden (Durchmesser = sichtbares Bild + 0,4 mm).</li>
+    <li>Dahinter eine <b>Tasche</b> für das Display (Durchmesser Platine + 0,5 mm, Tiefe = Moduldicke + 0,5 mm).</li>
+    <li>Einen <b>Kanal</b> für das USB-C-Kabel nach hinten vorsehen, und Platz für den ESP32
+        (18 × 22,5 mm) hinter dem Display.</li>
+    <li>Deckel/Rückseite als zweites Teil – mit 0,2 mm Spalt, damit es zusammenpasst.</li>
+  </ol>
+  <div class="note"><b>Drucktipps:</b> 0,2 mm Schichthöhe, 2 Wände, 15 % Füllung, kein Support nötig,
+    wenn die Öffnung nach oben zeigt. Beim ersten Druck das Display nur einlegen (nicht kleben) und
+    prüfen, ob es passt.</div>
+  <p>Für dein 0,71″-Modul ist das Gehäuse schon gerechnet:
+    <a href="figur/bezel_body.stl">bezel_body.stl</a> (Kopf) und
+    <a href="figur/bezel_lid.stl">bezel_lid.stl</a> (Deckel) – direkt in den Slicer laden.
+    Ändern lässt sich alles in <code>figur/bezel.scad</code> (OpenSCAD, Maße oben).</p>
+</section>
+
+<section class="card" id="projekte">
+  <h2><span class="num">7</span> Andere Projekte &amp; Werkzeuge</h2>
+  <table>
+    <tr><th>Projekt / Werkzeug</th><th>Wofür</th></tr>
+    <tr><td><a href="https://mochi.kitiot.com/">Mochi Face Designer (kitiot)</a></td>
+        <td>Augen im Browser designen (Charaktere, 19 Gefühle, Zeitleiste), Display + Board wählen
+            (auch ESP32-C3 SuperMini + GC9A01) → fertiger Arduino-Sketch. Perfekt zum Weiterbasteln.</td></tr>
+    <tr><td><a href="https://github.com/FluxGarage/RoboEyes">FluxGarage RoboEyes</a></td>
+        <td>bekannte Bibliothek für animierte Augen (Adafruit-GFX-basiert, OLED &amp; TFT).</td></tr>
+    <tr><td><a href="https://github.com/Hiheys/GC9A01-TFT-1.28-Round-display-ESP32C3">GC9A01 + ESP32-C3 Super Mini – Animated Face</a></td>
+        <td>sehr ähnliches Projekt (LovyanGFX), andere Verdrahtung, guter Vergleich.</td></tr>
+    <tr><td><a href="https://github.com/InoVitek/desk-eyes">Desk Eyes</a></td>
+        <td>fertiges Desk-Toy mit 3D-Gehäuse und „Ein-Klick-Flashen“ (ESP32-C6-Variante).</td></tr>
+    <tr><td><a href="https://mokxi.com/projects/desk-robot">Mokxi Desk Buddy (ESP32-C3 + GC9A01)</a></td>
+        <td>Projekt mit Simulator im Browser: Schaltkreis und Code live ausprobieren, bevor man lötet.</td></tr>
+    <tr><td><a href="https://github.com/javl/image2cpp">image2cpp</a></td>
+        <td>Bilder in C-Arrays umwandeln (eigene Logos/Gesichter als Bitmap).</td></tr>
+    <tr><td><a href="https://github.com/Xinyuan-LilyGO/T-0.99TFT">LilyGO T-0.99TFT</a>,
+            <a href="https://github.com/gavinlyonsrepo/GC9D01_LTSM">GC9D01_LTSM</a></td>
+        <td>Treiber-Infos für den 0,99″-Streifen (GC9D01).</td></tr>
+    <tr><td><a href="https://www.fambach.net/en/rundes-tft-gc9a01-esp8266-esp32-c3">fambach.net – GC9A01 an ESP32-C3</a></td>
+        <td>Maße, Pinout und Beispiele des runden Moduls.</td></tr>
+  </table>
+</section>
+
+<section class="card" id="fehler">
+  <h2><span class="num">8</span> Fehlersuche</h2>
+  <table>
+    <tr><th>Bild</th><th>Ursache / Lösung</th></tr>
+    <tr><td>Display bleibt schwarz</td>
+        <td>3,3 V an VCC? GND verbunden? CS, DC, RES richtig? Ist im Sketch das richtige Display
+            gewählt (GC9A01 vs. GC9D01)? Kabel auf kalte Lötstellen prüfen.</td></tr>
+    <tr><td>Bild verschoben, Streifen, Schnee</td>
+        <td>Falsches Display-Profil oder Leitung zu lang. In <code>augenfigur.ino</code>
+            <code>40000000</code> auf <code>20000000</code> halbieren.</td></tr>
+    <tr><td>Farben verkehrt (schwarz/weiß vertauscht)</td>
+        <td>In <code>displays.h</code> den Befehl <code>0x21</code> (am Ende der Tabelle) auf
+            <code>0x20</code> ändern.</td></tr>
+    <tr><td>Board wird nicht gefunden</td>
+        <td>Datenkabel, BOOT-Taste beim Einstecken halten, USB-CDC On Boot = Enabled.</td></tr>
+    <tr><td>Bild steht auf dem Kopf oder gespiegelt</td>
+        <td>In <code>displays.h</code> am Tabellenende den Wert hinter <code>0x36, 0x01,</code>
+            ändern: <code>0x00</code>, <code>0x60</code> (links/rechts), <code>0xC0</code> (180°),
+            <code>0xA0</code> (oben/unten).</td></tr>
+    <tr><td>Augen flackern oder ruckeln</td><td><code>FRAME_MS</code> erhöhen (z. B. 50).</td></tr>
+    <tr><td>Nur ein Auge / Zyklop</td>
+        <td>Bei 40×160 ist das richtig: der Streifen zeigt ein einzelnes Auge.</td></tr>
+  </table>
+</section>
+
+<section class="card" id="qr">
+  <h2><span class="num">9</span> Diese Seite aufs Handy holen</h2>
+  <div class="qrbox">
+    <img alt="QR-Code zu dieser Anleitung" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApQAAAKUAQAAAACStJWRAAACZUlEQVR42u3dQWrDMBAFUNEL+P639A1SaEMizYxcsOVFytMitHH9KHjx+c5YaY/la29MJpPJZDKZTCaT+bFmi2t7Hv/55fnT9ntC91/Up+1fbf1iMplM5v82h7B558yWXsKqDsgjJpPJZC7Io3fHqaLo4L3hNHnEZDKZzMV59HN0f708+vfC38kjJpPJZN6UR/WNvPeSR0wmk8m8JY/yB0F9Pzq+c+fzIyaTyWQuyaOwtnqoIb3k0+QRk8lkMk/nUbVCe+qDqvV1Kc+Qu0ZMJpPJPNuPtoNh7qH8vBJs79/ro00eMZlMJvNaPwph02aPwuZQkkdMJpPJXNKP2t+zC60/kIqT+3VMJpPJXJhH09G6YaJ77FZ7aFmuEZPJZDLP5dF0S7r0MVHemsG8N5PJZDKX9qODR4oeab6uGnSQR0wmk8lckkfTeHrfucuhFIqTPGIymUzmhTwKG9ZVe9W1NG5Xb74qj5hMJpN5Mo9SA2rjPEP1azhNP2IymUzmmn6UvmyvmrSrVpgGl0dMJpPJPJ1Hre84IWyqp2CPbuS5Rkwmk8lc1I+qHRgmDyF5HpbJZDKZ6/No+lV8aQ+hoUL1ySSPmEwmk3kyj+r9vScZVe22qh8xmUwmc0k/CitPdIdkOtjYTh4xmUwm83QebbNqVFWovHPQcF/PNWIymUzmhTwKvScdCMUpKPKIyWQymTflUfXRURvfe1T39VwjJpPJZN6RR9V8XV2S9CMmk8lkXs6jalfvaRTVT8bqR0wmk8m8lkdhbcUTRmHGodpcSD9iMplM5pU8Wrp2JpPJZDKZTCaTyfxE8xv26usNdK23tAAAAABJRU5ErkJggg==">
+    <div>
+      <p><b>Scannen → Anleitung auf dem Handy.</b></p>
+      <p><code>https://kerimashram.github.io/augenfigur/</code></p>
+      <p><small>Der QR-Code lässt sich neu erzeugen, wenn die Seite woanders liegt:<br>
+        <code>python3 tools/build-page.py &lt;neue-url&gt;</code></small></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Gebaut für Weihnachten · Firmware: augenfigur.ino + augen.h + displays.h ·
+  Init-Folgen aus TFT_eSPI (BSD) und LilyGO T-0.99TFT / GC9D01_LTSM
+</footer>
+</div>
+</body>
+</html>

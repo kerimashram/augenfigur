@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augen-Figur – Karte</title>
+<style>
+  @page { size: A5; margin: 10mm; }
+  body{margin:0;background:#0d1117;color:#e6edf3;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       display:flex;justify-content:center}
+  .card{width:148mm;min-height:190mm;padding:12mm;box-sizing:border-box;
+        display:flex;flex-direction:column;justify-content:space-between}
+  h1{font-size:30pt;margin:0 0 4mm;line-height:1.1}
+  .sub{font-size:13pt;color:#9aa7b4;margin:0 0 8mm}
+  ol{font-size:14pt;line-height:1.55;padding-left:7mm;margin:0}
+  li{margin-bottom:3mm}
+  .qr{display:flex;align-items:center;gap:8mm;margin-top:8mm}
+  .qr img{width:52mm;height:52mm;background:#fff;padding:3mm;border-radius:4mm}
+  .qr div{font-size:11pt;color:#9aa7b4}
+  .qr b{font-size:15pt;color:#e6edf3;display:block;margin-bottom:2mm}
+</style>
+</head>
+<body>
+<div class="card">
+  <div>
+    <h1>Augen-Figur</h1>
+    <p class="sub">Dein Wesen mit den lebendigen Augen</p>
+    <ol>
+      <li><b>USB-C anstecken</b> – Netzteil oder Powerbank. Nach zwei Sekunden schauen dich die Augen an.</li>
+      <li><b>BOOT-Taste</b> auf dem kleinen Board: kurz drücken = nächste Stimmung,
+          lang drücken = Zufalls-Stimmungen.</li>
+      <li><b>Figur:</b> Deckel abziehen, Display einlegen, Kabel durchführen, Deckel drauf.</li>
+      <li><b>Eigene Augen?</b> Auf dem Handy den QR-Code scannen – dort steht die ganze Anleitung
+          inklusive Programm zum Ändern der Farben.</li>
+    </ol>
+  </div>
+  <div class="qr">
+    <img alt="QR-Code zur Anleitung" src="{{QR_IMG}}">
+    <div><b>Anleitung öffnen</b>{{PAGE_URL}}</div>
+  </div>
+</div>
+</body>
+</html>
