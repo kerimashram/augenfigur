@@ -91,9 +91,6 @@
     header.top h1{font-size:1.7rem}
     table{font-size:.88rem}
     th,td{padding:.4rem .45rem}
-    /* Verdrahtungstabelle: seitlich schiebbar, statt Wörter zu zerquetschen */
-    .scrollwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    .scrollwrap table{min-width:540px}
   }
 </style>
 </head>
@@ -139,19 +136,26 @@
   <p>Die Namen stehen auf der Rückseite des Displays. Die Reihenfolge ist bei jedem Hersteller anders –
      <b>immer die Beschriftung lesen</b>, nicht auf die Position achten. Am ESP32 steht neben jedem
      Kontakt eine Nummer (z. B. <b>6</b> oder <b>GPIO6</b>) – das ist der „GPIO“ aus der Tabelle.</p>
-  <div class="scrollwrap">
   <table>
-    <tr><th>Display</th><th>ESP32-C3 Super Mini</th><th>was das Kabel macht</th></tr>
-    <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom: 3,3 Volt vom Board zum Display</td></tr>
-    <tr><td class="pin">GND</td><td class="pin">GND</td><td>Minus („Masse“) – muss immer verbunden sein</td></tr>
-    <tr><td class="pin">CLK (SCL)</td><td class="pin">GPIO 6</td><td>Takt: das Board sagt „jetzt kommt ein Bit“</td></tr>
-    <tr><td class="pin">DIN (SDA)</td><td class="pin">GPIO 7</td><td>Daten: hier reisen die Bilddaten ins Display</td></tr>
-    <tr><td class="pin">DC</td><td class="pin">GPIO 4</td><td>schaltet um: „Befehl“ oder „Bilddaten“</td></tr>
-    <tr><td class="pin">CS</td><td class="pin">GPIO 10</td><td>wählt das Display aus (an/aus)</td></tr>
-    <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Neustart des Displays</td></tr>
-    <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Licht (Helligkeit) – nur wenn dein Display diesen Kontakt hat</td></tr>
+    <tr><th>Display</th><th>ESP32</th><th>kurz gesagt</th></tr>
+    <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom (3,3 V)</td></tr>
+    <tr><td class="pin">GND</td><td class="pin">GND</td><td>Minus („Masse“)</td></tr>
+    <tr><td class="pin">CLK (SCL)</td><td class="pin">GPIO 6</td><td>Takt</td></tr>
+    <tr><td class="pin">DIN (SDA)</td><td class="pin">GPIO 7</td><td>Daten</td></tr>
+    <tr><td class="pin">DC</td><td class="pin">GPIO 4</td><td>Befehl / Bild</td></tr>
+    <tr><td class="pin">CS</td><td class="pin">GPIO 10</td><td>Auswahl</td></tr>
+    <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Neustart</td></tr>
+    <tr><td class="pin">BL (BLK)</td><td class="pin">GPIO 5</td><td>Licht</td></tr>
   </table>
-  </div>
+  <ul>
+    <li><b>VCC</b> und <b>GND</b>: Strom hin und zurück – GND muss immer verbunden sein.</li>
+    <li><b>CLK</b> (Takt): das Board sagt „jetzt kommt ein Bit“.</li>
+    <li><b>DIN</b> (Daten): hier reisen die Bilddaten ins Display.</li>
+    <li><b>DC</b>: schaltet um zwischen „Befehl“ und „Bilddaten“.</li>
+    <li><b>CS</b>: wählt das Display aus (an/aus).</li>
+    <li><b>RST</b>: Neustart des Displays.</li>
+    <li><b>BL</b>: Licht (Helligkeit) – nur wenn dein Display diesen Kontakt hat.</li>
+  </ul>
   <p>Die vier Kontakte CLK, DIN, DC und CS bilden zusammen die „SPI“-Leitung – über sie wandern die
      Bilder ins Display. Du musst nicht wissen, wie das funktioniert; sie müssen nur einmal richtig
      angeschlossen werden.</p>
