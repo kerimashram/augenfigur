@@ -116,34 +116,36 @@
   <h2><span class="num">1</span> Was du brauchst</h2>
   <table>
     <tr><th>Teil</th><th>Hinweis</th></tr>
-    <tr><td>ESP32-C3 Super Mini</td><td>USB-C, 22,5 × 18 mm, onboard LED an GPIO8, BOOT-Taste an GPIO9</td></tr>
-    <tr><td>0,71″ TFT rund, 160×160, GC9D01</td><td>8 Pins (meist Stecker SH1.0, Kabel liegt bei): VCC, GND, DIN, CLK, CS, DC, RST, BL.<br>Maße: Gehäuse Ø 21,1 mm, 27,2 mm hoch, sichtbares Bild Ø 20 mm</td></tr>
-    <tr><td>Steckerkabel (8 Pin) oder 8 Drähte</td><td>für den Einbau später dünne Silikonlitze 28–30 AWG</td></tr>
+    <tr><td>ESP32-C3 Super Mini</td><td>das kleine blaue Board mit USB-C-Buchse (22,5 × 18 mm). Daran ist eine winzige blaue Leuchte und eine kleine Taste, auf der <b>BOOT</b> steht.</td></tr>
+    <tr><td>0,71″ TFT rund, 160×160, GC9D01</td><td>das runde Display. Auf der Rückseite stehen 8 Namen: VCC, GND, DIN, CLK, CS, DC, RST, BL. Meist ist ein kleines 8-poliges Kabel dabei, das in eine Buchse am Display passt.<br>Maße: Gehäuse Ø 21,1 mm, 27,2 mm hoch, Bild Ø 20 mm</td></tr>
+    <tr><td>Steckerkabel (8 Pin) oder 8 Drähte</td><td>für den Einbau in die Figur später dünne, biegsame Drähte („Silikonlitze“)</td></tr>
     <tr><td>USB-C Kabel mit Datenleitung</td><td>viele Kabel sind nur Ladekabel!</td></tr>
-    <tr><td>Lötkolben, Lötzinn</td><td>nur für die Verbindung zum ESP32 nötig – erst mit Jumpern testen</td></tr>
+    <tr><td>Lötkolben, Lötzinn</td><td>nur für die feste Verbindung zum ESP32 – erst mit Steckbrücken (Jumpern) testen</td></tr>
     <tr><td>Computer mit Arduino IDE</td><td>Windows, macOS oder Linux</td></tr>
     <tr><td>3D-Drucker + Filament</td><td>PLA reicht</td></tr>
   </table>
-  <div class="warn"><b>Nicht im Lieferumfang:</b> Ein zweites Display lohnt sich als Ersatz (kostet 5–8 €).
-    Und: der ESP32-C3 Super Mini hat <b>keinen</b> Batterie-Anschluss – Strom kommt aus USB-C
-    (Powerbank mit 1 A reicht für viele Stunden).</div>
+  <div class="note"><b>Strom:</b> Der ESP32-C3 Super Mini wird über USB-C versorgt – ein USB-Netzteil
+    oder eine Powerbank reicht für viele Stunden. Einen Akku-Anschluss hat das Board nicht.</div>
 </section>
 
 <section class="card" id="kabel">
   <h2><span class="num">2</span> Verdrahtung</h2>
-  <p>Die Pin-Namen stehen auf der Rückseite des Display-Moduls. Reihenfolge kann je nach Hersteller
-     anders sein – <b>immer die Beschriftung lesen</b>, nicht die Position.</p>
+  <p>Die Namen stehen auf der Rückseite des Displays. Die Reihenfolge ist bei jedem Hersteller anders –
+     <b>immer die Beschriftung lesen</b>, nicht auf die Position achten. Am ESP32 steht neben jedem
+     Kontakt eine Nummer (z. B. <b>6</b> oder <b>GPIO6</b>) – das ist der „GPIO“ aus der Tabelle.</p>
   <table>
-    <tr><th>Display</th><th>ESP32-C3 Super Mini</th><th>worum geht es</th></tr>
-    <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom (3,3 V)</td></tr>
-    <tr><td class="pin">GND</td><td class="pin">GND</td><td>Masse</td></tr>
-    <tr><td class="pin">CLK (SCL)</td><td class="pin">GPIO 6</td><td>SPI-Takt</td></tr>
-    <tr><td class="pin">DIN (SDA)</td><td class="pin">GPIO 7</td><td>SPI-Daten (MOSI)</td></tr>
-    <tr><td class="pin">DC</td><td class="pin">GPIO 4</td><td>Befehl / Daten umschalten</td></tr>
-    <tr><td class="pin">CS</td><td class="pin">GPIO 10</td><td>Display auswählen</td></tr>
-    <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Reset</td></tr>
-    <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Beleuchtung (nur wenn vorhanden)</td></tr>
+    <tr><th>Display</th><th>ESP32-C3 Super Mini</th><th>was das Kabel macht</th></tr>
+    <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom: 3,3 Volt vom Board zum Display</td></tr>
+    <tr><td class="pin">GND</td><td class="pin">GND</td><td>Minus („Masse“) – muss immer verbunden sein</td></tr>
+    <tr><td class="pin">CLK (SCL)</td><td class="pin">GPIO 6</td><td>Takt: das Board sagt „jetzt kommt ein Bit“</td></tr>
+    <tr><td class="pin">DIN (SDA)</td><td class="pin">GPIO 7</td><td>Daten: hier reisen die Bilddaten ins Display</td></tr>
+    <tr><td class="pin">DC</td><td class="pin">GPIO 4</td><td>schaltet um: „Befehl“ oder „Bilddaten“</td></tr>
+    <tr><td class="pin">CS</td><td class="pin">GPIO 10</td><td>wählt das Display aus (an/aus)</td></tr>
+    <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Neustart des Displays</td></tr>
+    <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Licht (Helligkeit) – nur wenn dein Display diesen Kontakt hat</td></tr>
   </table>
+  <p>Diese vier Namen (CLK, DIN, DC, CS) sind eine eigene kleine Leitung, die „SPI“ heißt: sie
+     überträgt die Bilder. Du musst sie nicht verstehen – nur einmal richtig anschließen.</p>
 
   <svg class="wiring" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace" font-size="16">
     <!-- linke Seite: Display -->
@@ -195,34 +197,51 @@
     <text x="450" y="516" fill="#9aa7b4" font-size="14" text-anchor="middle">BL/BLK gibt es nicht auf jedem Modul</text>
   </svg>
 
-  <div class="warn"><b>Immer 3,3 V, nie 5 V an VCC</b> – die Logik des GC9D01 ist nicht 5-V-fest.
-     Auf einigen Modulen sitzt ein Spannungswandler, dann gehen auch 5 V – aber 3V3 funktioniert immer.</div>
+  <div class="warn"><b>Nur 3,3 Volt!</b> Das Display kommt an <code>3V3</code> und nie an 5 V – zu viel
+     Spannung kann es kaputt machen. Manche Module vertragen auch 5 V, mit 3V3 machst du aber nichts falsch.</div>
 
   <h3>Erster Test ohne Löten</h3>
-  <p>Beim 0,71″-Modul steckt das mitgelieferte 8-Pin-Kabel (SH1.0) direkt in der Buchse;
-     die andere Seite mit Jumper-Buchsen an die ESP32-Pins stecken. USB-C an den Rechner –
-     läuft das Display, dann erst fest verlöten und in die Figur einbauen.</p>
+  <p>Das mitgelieferte Kabel in die Buchse vom Display stecken. Die andere Seite an die Kontakte
+     des ESP32 stecken – mit kleinen Steckbrücken (heißen „Jumper“). Dann USB-C an den Computer.
+     Wenn die Augen erscheinen, alles festlöten und in die Figur einbauen.</p>
+
+  <details>
+    <summary>Kurz erklärt: diese Wörter kommen immer wieder vor</summary>
+    <table>
+      <tr><td class="pin">VCC / 3V3</td><td>Plus/Strom (3,3 Volt)</td></tr>
+      <tr><td class="pin">GND</td><td>Minus, „Masse“</td></tr>
+      <tr><td class="pin">GPIO</td><td>Anschlussnummer am Board (steht direkt daneben)</td></tr>
+      <tr><td class="pin">Sketch</td><td>so nennt Arduino ein Programm</td></tr>
+      <tr><td class="pin">Hochladen</td><td>das Programm vom Computer auf den ESP32 übertragen</td></tr>
+      <tr><td class="pin">Serieller Monitor</td><td>Textfenster in der Arduino IDE, in dem das Programm Meldungen zeigt</td></tr>
+      <tr><td class="pin">Slicer</td><td>Druckprogramm, das aus einem 3D-Modell die Druckbahnen macht</td></tr>
+    </table>
+  </details>
 </section>
 
 <section class="card" id="software">
   <h2><span class="num">3</span> Programm aufspielen</h2>
   <ol>
     <li><b>Arduino IDE 2</b> installieren: <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a></li>
-    <li>Einmalig das ESP32-Board-Paket einrichten:<br>
+    <li><b>Einmalig</b>: der Arduino IDE beibringen, was ein ESP32 ist. Das machst du nur hier am Anfang:<br>
       <span class="tag">Datei → Voreinstellungen</span> bei „Zusätzliche Boardverwalter-URLs“ eintragen:
       <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre>
       dann <span class="tag">Werkzeuge → Board → Boardverwalter</span> → nach <code>esp32</code> suchen →
-      <b>esp32 von Espressif Systems</b> installieren (ca. 400 MB, dauert ein paar Minuten).
+      <b>esp32 von Espressif Systems</b> installieren (knapp 400 MB, dauert ein paar Minuten –
+      das ist das Programm, das den ESP32 „übersetzen“ kann).
     </li>
-    <li>Den Ordner <code>augenfigur</code> (mit <code>augenfigur.ino</code>, <code>augen.h</code>,
-        <code>displays.h</code>) herunterladen und <code>augenfigur.ino</code> in der Arduino IDE öffnen.
-        Die drei Dateien müssen im selben Ordner liegen.</li>
+    <li>Die drei Programmdateien herunterladen (Links unten bei „Was ist in den drei Dateien?“).
+        Einen Ordner namens <code>augenfigur</code> anlegen, alle drei hineinlegen und
+        <code>augenfigur.ino</code> mit der Arduino IDE öffnen. Die drei Dateien müssen im selben
+        Ordner liegen.</li>
     <li><b>Board wählen:</b> <span class="tag">Werkzeuge → Board → esp32 → ESP32C3 Dev Module</span><br>
-        <b>Wichtig:</b> <span class="tag">Werkzeuge → USB CDC On Boot → Enabled</span> (sonst ist der
-        serielle Monitor leer).</li>
+        <b>Wichtig:</b> <span class="tag">Werkzeuge → USB CDC On Boot → Enabled</span> (das ist das
+        Textfenster in der Arduino IDE – ohne diesen Haken bleibt es leer).</li>
     <li>USB-C anstecken, <span class="tag">Werkzeuge → Port</span> wählen
-        (heißt <code>/dev/cu.usbmodem…</code> bzw. <code>COM…</code>).</li>
-    <li>Auf <b>Hochladen</b> (Pfeil-Links-Button) klicken. Nach ~30 s stehen die Augen auf dem Display.</li>
+        (heißt <code>/dev/cu.usbmodem…</code> bzw. <code>COM…</code> – das ist der Anschluss, an dem
+        der ESP32 hängt).</li>
+    <li>Auf <b>Hochladen</b> klicken (der Pfeil nach rechts oben links). Damit wird das Programm auf
+        den ESP32 übertragen – nach etwa 30 Sekunden stehen die Augen auf dem Display.</li>
   </ol>
 
   <div class="good"><b>Schneller Weg ohne Arduino IDE:</b> <a href="flash.html">Programm im Browser
@@ -234,19 +253,20 @@
       <li>Anderes USB-C-Kabel testen (Datenkabel, nicht Ladekabel).</li>
       <li>BOOT-Taste gedrückt halten, USB-C anstecken, kurz warten, BOOT loslassen → Board ist im
           Download-Modus. Danach noch einmal „Hochladen“ drücken.</li>
-      <li>Auf dem Board sitzt eine blaue LED an GPIO8 – sie blinkt beim Start kurz. Kein Blinken = kein Strom.</li>
+      <li>Auf dem Board ist eine winzige blaue Leuchte – sie blinkt beim Start kurz. Kein Blinken = kein Strom.</li>
     </ul>
   </details>
 
   <details>
     <summary>Was ist in den drei Dateien?</summary>
     <ul>
-      <li><code>augenfigur.ino</code> – Hauptprogramm: SPI, Display starten, Tasten und serieller Monitor.</li>
-      <li><code>augen.h</code> – die Augen selbst: Stimmungen, Blinzeln, Blickbewegung (reine Rechenlogik).</li>
-      <li><code>displays.h</code> – die Init-Befehlsfolgen für GC9A01 (rund) und GC9D01 (Streifen).</li>
+      <li><code>augenfigur.ino</code> – das Hauptprogramm: schaltet das Display ein, liest die Taste
+          und zeigt die Augen an.</li>
+      <li><code>augen.h</code> – die Augen selbst: Stimmungen, Blinzeln, Blickbewegung.</li>
+      <li><code>displays.h</code> – die Startbefehle für das Display (verschiedene Display-Typen).</li>
     </ul>
-    <p>Es wird <b>keine zusätzliche Bibliothek</b> gebraucht – nur das ESP32-Board-Paket.
-       Damit funktioniert der Sketch auch dann noch, wenn sich Bibliotheks-Versionen ändern.</p>
+    <p>Du brauchst <b>keine weiteren Programme oder Bibliotheken</b> zu installieren – nur das
+       ESP32-Paket von oben. Deshalb bleibt es auch heil, wenn sich anderswo etwas ändert.</p>
     <p>Quellcode einzeln: <a href="arduino/augenfigur.ino">augenfigur.ino</a> ·
        <a href="arduino/augen.h">augen.h</a> ·
        <a href="arduino/displays.h">displays.h</a></p>
@@ -259,7 +279,7 @@
     <tr><th>Was</th><th>Wirkung</th></tr>
     <tr><td>BOOT-Taste kurz drücken</td><td>nächste Stimmung (7 Stück)</td></tr>
     <tr><td>BOOT-Taste länger als 1,2 s</td><td>Zufalls-Stimmungen alle 20 s an/aus</td></tr>
-    <tr><td>Serieller Monitor (115200 Baud)</td><td><code>1</code>…<code>7</code> Stimmung, <code>a</code> Zufall,
+    <tr><td>Textfenster „Serieller Monitor“ in der Arduino IDE (Baudrate 115200)</td><td><code>1</code>…<code>7</code> Stimmung, <code>a</code> Zufall,
         <code>b</code> blinzeln, <code>p</code> anstupsen, <code>h</code> Hilfe</td></tr>
   </table>
   <figure>
@@ -278,34 +298,41 @@
 
 <section class="card" id="augen">
   <h2><span class="num">5</span> Augen ändern</h2>
-  <p>Welches Display angeschlossen ist, steht ganz oben in <code>augenfigur.ino</code> – eine Zeile
-     einkommentieren, der Rest passt sich an (die Augengröße rechnet sich aus der Auflösung):</p>
+  <p>Alles Aussehen steckt in zwei Dateien, die du in der Arduino IDE öffnen kannst. Nach jeder
+     Änderung wieder auf <b>Hochladen</b> klicken – dann ist es auf dem Display.</p>
+  <p>Ganz oben in <code>augenfigur.ino</code> steht, welches Display du hast. Die Zeile ohne
+     <code>//</code> davor ist die aktive; <code>//</code> heißt „ausgeschaltet“:</p>
   <pre>#define DISPLAY_GC9D01_071          // 0,71" rund, 160x160  (GC9D01)  &lt;- dein Display
 //#define DISPLAY_GC9A01_240        // 1,28" rund, 240x240  (GC9A01)
 //#define DISPLAY_GC9D01_STRIP      // 0,99" Streifen, 40x160</pre>
-  <p>Alles Weitere steht darunter:</p>
+  <p>Etwas weiter unten kommen Farbe, Helligkeit und Tempo. Die Zahlen mit <code>0x</code> sind
+     Farbcodes (0xFFFF = weiß, 0x0000 = schwarz):</p>
   <pre>static const uint16_t COL_BG  = 0x0000;   // Hintergrund: schwarz
 static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
 //   Eisblau 0x9FFF   Gelb 0xFFE0   Grün 0x07E0   Rot 0xF800   Lila 0xA81F
 #define BRIGHTNESS 200                    // 0..255
 #define FRAME_MS   33                     // 33 ms = 30 Bilder/s</pre>
 
-  <p>Die Stimmungen sind eine Tabelle in <code>augen.h</code>. Jede Zeile beschreibt zwei Augen:</p>
-  <pre>// wf/hf/pf = Breite/Höhe/Pupille in Prozent, tilt = Neigung in Grad
-// lidTop/lidBot = wie viel Prozent des Auges zugeklappt sind
+  <p>Die Stimmungen sind eine Tabelle in <code>augen.h</code>. Jede Zeile ist eine Stimmung mit zwei
+     Augen. Die sechs Zahlen in <code>ES(…)</code> bedeuten: Breite, Höhe, Pupille, Neigung,
+     Lid oben zu, Lid unten zu – in Prozent bzw. Grad:</p>
+  <pre>// ES( Breite, Höhe, Pupille, Neigung, Lid oben, Lid unten ) – alles in Prozent bzw. Grad
+// tilt/lidTop/lidBot sind die Kommentare dazu im Code
 { ES(100,100,100,   0, 0, 0), ES(100,100,100,   0, 0, 0),   0,   0, "neutral" },
 { ES(104, 78, 84,   0, 0, 32), ES(104, 78, 84,   0, 0, 32),  0, -10, "froehlich" },</pre>
   <ul>
-    <li>Neue Stimmung? Zeile kopieren, Werte ändern, Namen anpassen. Das Programm erkennt die
-        Zeilenzahl automatisch.</li>
+    <li>Neue Stimmung? Eine Zeile kopieren, Werte ändern, Namen anpassen, Hochladen. Wie viele
+        Zeilen es sind, merkt sich das Programm von selbst.</li>
     <li><code>tilt</code> positiv = Auge kippt im Uhrzeigersinn. Wütend = linkes Auge +11, rechtes −11.</li>
     <li><code>lookX/lookY</code> (−100…100) = wohin die Augen in dieser Stimmung schauen.</li>
-    <li>Blinzeln und Blickbewegung kommen automatisch dazu (in <code>Face::update()</code>).</li>
+    <li>Blinzeln und Blickbewegung kommen automatisch dazu – gesteuert in <code>augen.h</code> in
+        der Funktion <code>Face::update()</code>.</li>
   </ul>
-  <div class="good"><b>Ohne Hardware ausprobieren:</b> Im Ordner <code>preview/</code> liegt
-    <code>preview.cpp</code>. Ein Befehl am Mac/Linux erzeugt ein Bild aller Stimmungen:
+  <div class="note"><b>Profi-Tipp (Mac/Linux):</b> Im Ordner <code>preview/</code> liegt
+    <code>preview.cpp</code>. Ein Befehl erzeugt ein Bild aller Stimmungen, ohne Display:
     <pre>cd preview &amp;&amp; clang++ -O2 -o preview preview.cpp &amp;&amp; ./preview</pre>
-    Danach <code>/tmp/augen_240.ppm</code> ansehen. So kann man Farben und Formen testen, ohne zu flashen.</div>
+    Danach <code>/tmp/augen_160.ppm</code> ansehen. Für Windows ist das nichts – dort einfach am
+    Display ausprobieren.</div>
 </section>
 
 <section class="card" id="figur">
@@ -314,10 +341,11 @@ static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
   <table>
     <tr><th>Modell</th><th>Was es ist</th></tr>
     <tr><td><a href="https://www.printables.com/model/858279-128-round-display-case-gc9a01">Printables 858279 – 1.28 round display case (GC9A01)</a></td>
-        <td>Gehäuse für genau dieses Display, ohne Stützen druckbar. Gute Basis zum Weiterbauen.</td></tr>
+        <td>Gehäuse für das 1,28″-Display, ohne Stützstruktur druckbar. Gute Basis zum Weiterbauen.</td></tr>
     <tr><td><a href="https://printpal.io/tools/desk-pal-maker">PrintPal Desk Pal Maker</a></td>
-        <td>Browser-Werkzeug: Katzen-/Bären-/Roboter-Kopf generieren, Display-Ausschnitt wird automatisch
-            geschnitten. Achtung: gebaut für den 38,5-mm-ESP32-S3-Puck – Maße vor dem Drucken prüfen.</td></tr>
+        <td>Werkzeug im Browser: Katzen-, Bären- oder Roboter-Kopf erzeugen – der Ausschnitt für das
+            Display wird automatisch geschnitten. Achtung: gedacht für ein 38,5 mm großes rundes
+            Display – Maße vor dem Drucken prüfen.</td></tr>
     <tr><td><a href="https://www.printables.com/model/1317774-emotto-diy-_gc9a01_nano_shield">EMOtto DIY (GC9A01)</a>,
             <a href="https://www.printables.com/model/1634084-dog-like-otto-robot-i-pid-control-and-face-express">Otto-Hund mit GC9A01</a></td>
         <td>komplette kleine Roboter mit rundem Gesicht – mehr Teile, mehr Arbeit, mehr Bewegung.</td></tr>
@@ -329,7 +357,8 @@ static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
   <p>Gemessen für dein 0,71″-Modul: <b>Ø 21,1 mm</b>, <b>27,2 mm hoch</b> (mit Steckerleiste),
      sichtbares Bild <b>Ø 20 mm</b>.</p>
   <ol>
-    <li><b>Messen</b> (Schieblehre): Dicke des Moduls und wo die Buchse sitzt – das fehlt noch.</li>
+    <li><b>Nachmessen</b> (mit dem Messschieber): wie dick das Modul ist und wo die Buchse sitzt –
+        das fehlt noch.</li>
     <li>In Tinkercad einen <b>Zylinder</b> als Kopf bauen (z. B. Ø 60 mm, 45 mm tief).</li>
     <li>Vorne ein <b>Loch</b> für das Bild ausschneiden (Durchmesser = sichtbares Bild + 0,4 mm).</li>
     <li>Dahinter eine <b>Tasche</b> für das Display (Durchmesser Platine + 0,5 mm, Tiefe = Moduldicke + 0,5 mm).</li>
@@ -342,8 +371,22 @@ static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
     prüfen, ob es passt.</div>
   <p>Für dein 0,71″-Modul ist das Gehäuse schon gerechnet:
     <a href="figur/bezel_body.stl">bezel_body.stl</a> (Kopf) und
-    <a href="figur/bezel_lid.stl">bezel_lid.stl</a> (Deckel) – direkt in den Slicer laden.
+    <a href="figur/bezel_lid.stl">bezel_lid.stl</a> (Deckel) – direkt ins Druckprogramm (Slicer) laden.
     Ändern lässt sich alles in <code>figur/bezel.scad</code> (OpenSCAD, Maße oben).</p>
+
+  <div class="note"><b>Auf Snapmaker Space nachgesehen:</b> Es gibt dort Figuren mit LCD-Augen –
+    <a href="https://space.snapmaker.com/en/model/51177-sloth-desk-buddy-lcd-eye-housing-ready-by-dg3d">Sloth Desk Buddy</a>,
+    <a href="https://space.snapmaker.com/en/model/51180-panda-bear-lcd-eye-housing-ready-by-dg3d">Panda Bear</a>,
+    <a href="https://space.snapmaker.com/en/model/61845-highland-cow-desk-buddy-lcd-eye-housing-ready">Highland Cow</a>,
+    <a href="https://space.snapmaker.com/en/model/50122-baby-carnotaurus-lcd-eye-housing-ready-by-dg3d">Baby Carnotaurus</a>
+    (alle von DG3D, Suchseite:
+    <a href="https://space.snapmaker.com/en/search/featured?keyword=tag%3Alcd%20eyes">lcd eyes</a>).
+    Die sind aber für ein fertiges <b>Doppel-Augen-Modul</b> („Zha Zha Digital Eyes“, 30 mm, zwei runde
+    Bildschirme, USB-C, wird dazugekauft) gebaut – <b>nicht</b> für dein einzelnes 0,71″-Display,
+    und sie sind groß (Sloth: 38 Stunden Druckzeit, 612 g). Zum Anschauen und Umbauen schön, 1:1 passt
+    es nicht. „<a href="https://space.snapmaker.com/en/model/50488-bender-animated-eyes-printable-version">Bender</a>“
+    braucht ein eigenes Elektronik-Set, „<a href="https://space.snapmaker.com/en/model/47167-forge-retro-robot-desk-buddy">Forge</a>“
+    hat gar kein Display.</div>
 </section>
 
 <section class="card" id="projekte">
@@ -354,20 +397,20 @@ static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
         <td>Augen im Browser designen (Charaktere, 19 Gefühle, Zeitleiste), Display + Board wählen
             (auch ESP32-C3 SuperMini + GC9A01) → fertiger Arduino-Sketch. Perfekt zum Weiterbasteln.</td></tr>
     <tr><td><a href="https://github.com/FluxGarage/RoboEyes">FluxGarage RoboEyes</a></td>
-        <td>bekannte Bibliothek für animierte Augen (Adafruit-GFX-basiert, OLED &amp; TFT).</td></tr>
+        <td>bekanntes Programm-Paket für animierte Augen auf kleinen Displays.</td></tr>
     <tr><td><a href="https://github.com/Hiheys/GC9A01-TFT-1.28-Round-display-ESP32C3">GC9A01 + ESP32-C3 Super Mini – Animated Face</a></td>
-        <td>sehr ähnliches Projekt (LovyanGFX), andere Verdrahtung, guter Vergleich.</td></tr>
+        <td>sehr ähnliches Projekt mit 1,28″-Display, anderer Verdrahtung – gut zum Vergleichen.</td></tr>
     <tr><td><a href="https://github.com/InoVitek/desk-eyes">Desk Eyes</a></td>
-        <td>fertiges Desk-Toy mit 3D-Gehäuse und „Ein-Klick-Flashen“ (ESP32-C6-Variante).</td></tr>
+        <td>fertiges Desk-Toy mit 3D-Gehäuse und „Ein-Klick-Flashen“ – für ein anderes Board (ESP32-C6).</td></tr>
     <tr><td><a href="https://mokxi.com/projects/desk-robot">Mokxi Desk Buddy (ESP32-C3 + GC9A01)</a></td>
         <td>Projekt mit Simulator im Browser: Schaltkreis und Code live ausprobieren, bevor man lötet.</td></tr>
     <tr><td><a href="https://github.com/javl/image2cpp">image2cpp</a></td>
-        <td>Bilder in C-Arrays umwandeln (eigene Logos/Gesichter als Bitmap).</td></tr>
+        <td>eigene Bilder (Logo, Gesicht) in Programmdaten umwandeln.</td></tr>
     <tr><td><a href="https://github.com/Xinyuan-LilyGO/T-0.99TFT">LilyGO T-0.99TFT</a>,
             <a href="https://github.com/gavinlyonsrepo/GC9D01_LTSM">GC9D01_LTSM</a></td>
-        <td>Treiber-Infos für den 0,99″-Streifen (GC9D01).</td></tr>
+        <td>Hintergrundwissen zum Display-Chip GC9D01 (Quelle der Startbefehle in <code>displays.h</code>).</td></tr>
     <tr><td><a href="https://www.fambach.net/en/rundes-tft-gc9a01-esp8266-esp32-c3">fambach.net – GC9A01 an ESP32-C3</a></td>
-        <td>Maße, Pinout und Beispiele des runden Moduls.</td></tr>
+        <td>Maße, Anschlüsse und Beispiele für das runde 1,28″-Modul.</td></tr>
   </table>
 </section>
 
@@ -376,23 +419,25 @@ static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
   <table>
     <tr><th>Bild</th><th>Ursache / Lösung</th></tr>
     <tr><td>Display bleibt schwarz</td>
-        <td>3,3 V an VCC? GND verbunden? CS, DC, RES richtig? Ist im Sketch das richtige Display
-            gewählt (GC9A01 vs. GC9D01)? Kabel auf kalte Lötstellen prüfen.</td></tr>
+        <td>Steckt 3V3 im Display (VCC) und GND an GND? Sitzen CLK, DIN, DC, CS, RST auf den richtigen
+            Kontakten? Ist oben im Programm dein Display ausgewählt? Lötstelle lose? – Und: blinkt die
+            blaue Leuchte auf dem Board überhaupt?</td></tr>
     <tr><td>Bild verschoben, Streifen, Schnee</td>
-        <td>Falsches Display-Profil oder Leitung zu lang. In <code>augenfigur.ino</code>
-            <code>40000000</code> auf <code>20000000</code> halbieren.</td></tr>
+        <td>Falsche Display-Auswahl im Programm oder Kabel zu lang. In <code>augenfigur.ino</code>
+            den Wert <code>40000000</code> durch <code>20000000</code> ersetzen (halbe Geschwindigkeit).</td></tr>
     <tr><td>Farben verkehrt (schwarz/weiß vertauscht)</td>
-        <td>In <code>displays.h</code> den Befehl <code>0x21</code> (am Ende der Tabelle) auf
+        <td>In <code>displays.h</code> ganz unten in der Tabelle die Zahl <code>0x21</code> in
             <code>0x20</code> ändern.</td></tr>
     <tr><td>Board wird nicht gefunden</td>
-        <td>Datenkabel, BOOT-Taste beim Einstecken halten, USB-CDC On Boot = Enabled.</td></tr>
+        <td>Datenkabel benutzen, BOOT-Taste beim Einstecken halten, USB CDC On Boot = Enabled.</td></tr>
     <tr><td>Bild steht auf dem Kopf oder gespiegelt</td>
-        <td>In <code>displays.h</code> am Tabellenende den Wert hinter <code>0x36, 0x01,</code>
-            ändern: <code>0x00</code>, <code>0x60</code> (links/rechts), <code>0xC0</code> (180°),
+        <td>In <code>displays.h</code> ganz unten in der Tabelle die Zahl hinter <code>0x36, 0x01,</code>
+            austauschen: <code>0x00</code>, <code>0x60</code> (links/rechts), <code>0xC0</code> (180°),
             <code>0xA0</code> (oben/unten).</td></tr>
-    <tr><td>Augen flackern oder ruckeln</td><td><code>FRAME_MS</code> erhöhen (z. B. 50).</td></tr>
+    <tr><td>Augen flackern oder ruckeln</td><td>In <code>augenfigur.ino</code> die Zahl bei
+        <code>FRAME_MS</code> größer machen (z. B. 50).</td></tr>
     <tr><td>Nur ein Auge / Zyklop</td>
-        <td>Bei 40×160 ist das richtig: der Streifen zeigt ein einzelnes Auge.</td></tr>
+        <td>Nur beim 0,99″-Streifen (40×160) ist das richtig – der zeigt ein einzelnes Auge.</td></tr>
   </table>
 </section>
 
@@ -403,8 +448,7 @@ static const uint16_t COL_EYE = 0xFFFF;   // Augen: weiß
     <div>
       <p><b>Scannen → Anleitung auf dem Handy.</b></p>
       <p><code>{{PAGE_URL}}</code></p>
-      <p><small>Der QR-Code lässt sich neu erzeugen, wenn die Seite woanders liegt:<br>
-        <code>python3 tools/build-page.py &lt;neue-url&gt;</code></small></p>
+      <p><small>Die Adresse kann man auch von Hand eintippen.</small></p>
     </div>
   </div>
 </section>
