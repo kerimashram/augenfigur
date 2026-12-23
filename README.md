@@ -13,7 +13,7 @@
 | QR-Karte `web/karte.html` | fertig (A5, für die Geschenkbox) |
 | Browser-Flashen `web/flash.html` | fertig (esp-web-tools 10.5.2 + `firmware/augenfigur_071.bin`, 4 MB merged) |
 | Gehäuse `figur/` | `bezel.scad` mit den gemessenen Maßen (Ø 21,1 / 27,2 hoch / Bild Ø 20); STL gezeichnet und als manifold geprüft |
-| **Veröffentlichen** | **offen** – gh ist nicht angemeldet, daher kein Repo/Pages |
+| Veröffentlichen | live: https://kerimashram.github.io/augenfigur/ (Repo kerimashram/augenfigur, Pages main/docs; QR dekodiert zur URL, Handy-Ansicht geprüft) |
 | **Hardware-Test** | **offen** – Display/ESP32 lagen nicht vor, nichts geflasht |
 
 ## Welches Display? (drei Profile im Sketch)
