@@ -99,7 +99,8 @@
 
 <header class="top">
   <h1>Augen-Figur</h1>
-  <p>Ein 3D-gedrucktes Wesen mit lebendigen Augen: <b>ESP32-C3 Super Mini</b> + rundes <b>0,71″-TFT (GC9D01, 160×160)</b>.</p>
+  <p>Ein 3D-gedrucktes Wesen mit lebendigen Augen: <b>ESP32-C3 Super Mini</b> + rundes <b>0,71″-Display</b>
+     (160×160 Bildpunkte, auf der Rückseite steht <b>GC9D01</b>).</p>
   <p><span class="tag">Bauzeit ~1 h</span><span class="tag">Löten: 8 Punkte</span><span class="tag">Programm: 3 Dateien</span></p>
 </header>
 
@@ -118,11 +119,11 @@
   <h2><span class="num">1</span> Was du brauchst</h2>
   <table>
     <tr><th>Teil</th><th>Hinweis</th></tr>
-    <tr><td>ESP32-C3 Super Mini</td><td>das kleine blaue Board mit USB-C-Buchse (22,5 × 18 mm). Daran ist eine winzige blaue Leuchte und eine kleine Taste, auf der <b>BOOT</b> steht.</td></tr>
+    <tr><td>ESP32-C3 Super Mini</td><td>das kleine Board mit USB-C-Buchse (22,5 × 18 mm). Daran ist eine winzige Leuchte (meist blau) und eine kleine Taste, auf der <b>BOOT</b> steht.</td></tr>
     <tr><td>0,71″ TFT rund, 160×160, GC9D01</td><td>das runde Display. Auf der Rückseite stehen 8 Namen: VCC, GND, DIN, CLK, CS, DC, RST, BL. Meist ist ein kleines 8-poliges Kabel dabei, das in eine Buchse am Display passt.<br>Maße: Gehäuse Ø 21,1 mm, 27,2 mm hoch, Bild Ø 20 mm</td></tr>
     <tr><td>Steckerkabel (8 Pin) oder 8 Drähte</td><td>für den Einbau in die Figur später dünne, biegsame Drähte („Silikonlitze“)</td></tr>
     <tr><td>USB-C Kabel mit Datenleitung</td><td>viele Kabel sind nur Ladekabel!</td></tr>
-    <tr><td>Lötkolben, Lötzinn</td><td>nur für die feste Verbindung zum ESP32 – erst mit Steckbrücken (Jumpern) testen</td></tr>
+    <tr><td>Lötkolben, Lötzinn</td><td>nur für die feste Verbindung zum ESP32 – erst mit Steckbrücken („Jumper“) testen</td></tr>
     <tr><td>Computer mit Arduino IDE</td><td>Windows, macOS oder Linux</td></tr>
     <tr><td>3D-Drucker + Filament</td><td>PLA reicht</td></tr>
   </table>
@@ -146,8 +147,9 @@
     <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Neustart des Displays</td></tr>
     <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Licht (Helligkeit) – nur wenn dein Display diesen Kontakt hat</td></tr>
   </table>
-  <p>Diese vier Namen (CLK, DIN, DC, CS) sind eine eigene kleine Leitung, die „SPI“ heißt: sie
-     überträgt die Bilder. Du musst sie nicht verstehen – nur einmal richtig anschließen.</p>
+  <p>Die vier Kontakte CLK, DIN, DC und CS bilden zusammen die „SPI“-Leitung – über sie wandern die
+     Bilder ins Display. Du musst nicht wissen, wie das funktioniert; sie müssen nur einmal richtig
+     angeschlossen werden.</p>
 
   <svg class="wiring" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace" font-size="16">
     <!-- linke Seite: Display -->
@@ -255,7 +257,7 @@
       <li>Anderes USB-C-Kabel testen (Datenkabel, nicht Ladekabel).</li>
       <li>BOOT-Taste gedrückt halten, USB-C anstecken, kurz warten, BOOT loslassen → Board ist im
           Download-Modus. Danach noch einmal „Hochladen“ drücken.</li>
-      <li>Auf dem Board ist eine winzige blaue Leuchte – sie blinkt beim Start kurz. Kein Blinken = kein Strom.</li>
+      <li>Auf dem Board ist eine winzige Leuchte (meist blau) – sie blinkt beim Start kurz. Kein Blinken = kein Strom.</li>
     </ul>
   </details>
 
