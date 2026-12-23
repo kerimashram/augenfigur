@@ -91,6 +91,9 @@
     header.top h1{font-size:1.7rem}
     table{font-size:.88rem}
     th,td{padding:.4rem .45rem}
+    /* Verdrahtungstabelle: seitlich schiebbar, statt Wörter zu zerquetschen */
+    .scrollwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .scrollwrap table{min-width:540px}
   }
 </style>
 </head>
@@ -136,6 +139,7 @@
   <p>Die Namen stehen auf der Rückseite des Displays. Die Reihenfolge ist bei jedem Hersteller anders –
      <b>immer die Beschriftung lesen</b>, nicht auf die Position achten. Am ESP32 steht neben jedem
      Kontakt eine Nummer (z. B. <b>6</b> oder <b>GPIO6</b>) – das ist der „GPIO“ aus der Tabelle.</p>
+  <div class="scrollwrap">
   <table>
     <tr><th>Display</th><th>ESP32-C3 Super Mini</th><th>was das Kabel macht</th></tr>
     <tr><td class="pin">VCC</td><td class="pin">3V3</td><td>Strom: 3,3 Volt vom Board zum Display</td></tr>
@@ -147,6 +151,7 @@
     <tr><td class="pin">RST (RES)</td><td class="pin">GPIO 3</td><td>Neustart des Displays</td></tr>
     <tr><td class="pin">BL / BLK</td><td class="pin">GPIO 5</td><td>Licht (Helligkeit) – nur wenn dein Display diesen Kontakt hat</td></tr>
   </table>
+  </div>
   <p>Die vier Kontakte CLK, DIN, DC und CS bilden zusammen die „SPI“-Leitung – über sie wandern die
      Bilder ins Display. Du musst nicht wissen, wie das funktioniert; sie müssen nur einmal richtig
      angeschlossen werden.</p>
